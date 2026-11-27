@@ -1,0 +1,59 @@
+# Portfolio Design - Web Design System
+
+## À propos
+
+Ce repository sert de **vitrine** à mes compétences en design web et à mes sites web de test.
+
+## 🎯 Mon Skill Design
+
+**Web Design System - Anti-IA Design Principles**
+
+Un système complet et répété pour créer des sites web qui ne ressemblent pas à de l'IA générative. Le système comprend :
+
+### ⚖️ Conformité Légale
+- CGU, Politique de confidentialité, Mentions légales, Consentement cookies
+
+### 🚫 Anti-IA Patterns (30+ détectés)
+- Pas de `transition: all`
+- Pas de `outline-none` sans remplacement
+- Pas de couleurs terracotta `#D97757`
+- Pas de crème chaud `#F4F1EA`
+- Pas de cartes arrondies identiques
+- Pas d'eye-tags ALL-CAPS
+- etc.
+
+### 🛠️ Ressources Intégrées
+- **Lenis** : Scroll smooth (6ko)
+- **Curtain.js** : Transitions orchestrées
+- **Particles.js** : Effets CTA (1 élément max)
+- **Recent.design** : Veille tendance
+- **Impeccable** : 30+ détecteurs auto
+- **Refero.design** : Bibliothèque recherche design
+
+### 📋 Workflow 4 Passes
+1. **Pass 1** : Brainstorming système de tokens + vérification tendances
+2. **Pass 2** : Guidelines Vercel + ressources
+3. **Pass 3** : Conformité technique
+4. **Pass 4** : Conformité légale
+
+## 🌿 Sites Web de Test
+
+### Brocante LAURENCE
+- **Type** : Site vitrine de brocante à Honfleur
+- **URL** : [dulilo05092019-dot.github.io/BROCANTE-LAURENCE/](https://dulilo05092019-dot.github.io/BROCANTE-LAURENCE/)
+- **Description** : Design "lumineux et artisanal" avec charte graphique unique (fond `#F5F5F0`, accent `#4A332A`, typographie Playfair Display + Merriweather). Évite tous les codes IA habituels.
+
+## 🛠️ Technologies Utilisées
+
+- **HTML5 / CSS3** (styles personnalisés, pas de framework)
+- **Web Design System** : Notre framework anti-IA maison
+- **Font Display** : Playfair Display + Merriweather
+- **Couleurs** : `#F5F5F0` (fond), `#4A332A` (accent), `#6B5B4A` (secondaire)
+
+## 📫 Contact
+
+Pour toute question sur le skill ou les sites web, n'hésitez pas à me contacter.
+
+---
+
+Dernière mise à jour : 27 novembre 2026
