@@ -2,7 +2,7 @@
 
 ## À propos
 
-Ce repository sert de **vitrine** à mes compétences en design web et à mes sites web de test.
+Ce repository sert de **vitrine** à mes compétences en design web et à mes sites web de test. Il contient le **Web Design System** (skill anti-IA) et des sites web démonstratifs.
 
 ## 🎯 Mon Skill Design
 
@@ -28,6 +28,9 @@ Un système complet et répété pour créer des sites web qui ne ressemblent pa
 - **Impeccable** : 30+ détecteurs anti-patterns
 - **Recent.design** : Veille tendance
 - **Refero.design** : Bibliothèque recherche design
+- **UIverse** : Micro-composants (pure HTML/CSS/JS)
+- **ForgeUI** : Composants shadcn/ui animés
+- **Uilora** : Composants premium Next.js
 
 ### 📋 Workflow 4 Passes
 1. **Pass 1** : Brainstorming système de tokens + vérification tendances
@@ -43,24 +46,23 @@ Les sites de test sont organisés dans des dossiers individuels pour faciliter l
 - **Dossier** : `kebab-la-fontaine/`
 - **Type** : Site vitrine de restaurant kebab - Young, Pop, Simple, Aesthetic
 - **Adresse** : 48 Rue Maréchal Joffre, 44000 Nantes
-- **Description** : Design "young, pop, simple, aesthetic" avec palette harmonieuse (60-30-10 : blanc `#FFFFFF` dominant, gris clair `#F8F9FA` secondaire, orange `#FF8C42` accent). Typographie Sora + Inter. Layout épuré, beaucoup d'espace blanc, animations subtiles. Relation harmonique : complémentaire (orange ↔ teal) avec neutres dominants.
+- **Description** : Design "young, pop, simple, aesthetic" avec harmonie de couleurs (60-30-10 : blanc `#FFFFFF` dominant, gris clair `#F8F9FA` secondaire, orange `#FF8C42` accent). Typographie Sora + Inter. Layout épuré, beaucoup d'espace blanc, animations subtiles.
 - **Techniques démontrées** : Lenis smooth scroll, GSAP ScrollTrigger, fade-in animations, hover micro-interactions, prefers-reduced-motion respect, layout responsive.
 - **Ressources utilisées** : Unsplash (images), Google Fonts (typographie), Phosphor (icônes)
 
 ### ONŌ Club - Nantes
 - **Dossier** : `ono-club/`
-- **Type** : Site vitrine premium de boîte de nuit
+- **Type** : Site vitrine de boîte de nuit - La boîte nuit
 - **Adresse** : 10 Pl. de la Bourse, 44000 Nantes
-- **Description** : Design premium avec motion design avancé (Lenis, GSAP, ScrollTrigger, Particles.js). Palette `#0D0D1A` (fond), `#FF2D75` (accent neon pink), `#00F5D4` (accent cyan). Typographie Syne + Outfit. Animations orchestrées, parallax, text reveal, custom cursor, particles background.
+- **Description** : Design premium boîte de nuit "La boîte nuit" avec aesthetic sombre, typographie Bodoni Moda + Syne + Space Mono. Motion design.
 - **Techniques démontrées** : Lenis smooth scroll, GSAP ScrollTrigger, Particles.js, loading screen animé, parallax, text reveal, hover micro-interactions, custom cursor, prefers-reduced-motion respect, gradient text, counter animations.
 - **Ressources utilisées** : Unsplash (images), Google Fonts (typographie), Phosphor (icônes)
-- **Univers** : "Temple of Groove" - House, Funk, Latin, Nu Disco, Deep & Melodic Techno. Inspiration culture club japonaise.
 
 ## 🛠️ Technologies Utilisées
 
 - **HTML5 / CSS3** (styles personnalisés, pas de framework)
 - **Web Design System** : Notre framework anti-IA maison
-- **Font Display** : Playfair Display + Merriweather
+- **Font Display** : Sora + Inter
 - **Couleurs** : `#F5F5F0` (fond), `#4A332A` (accent), `#6B5B4A` (secondaire)
 
 ## 📫 Contact
