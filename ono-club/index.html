@@ -1,355 +1,337 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="fr">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>ONŌ Club - Nantes | Temple of Groove</title>
-    <meta name="description" content="ONŌ Club - Temple of Groove en plein cœur de Nantes. House, Funk, Latin, Nu Disco, Deep & Melodic Techno. Jeudi à samedi, 23h-6h. 10 Pl. de la Bourse, Nantes.">
-    
-    <!-- Fonts -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-    
-    <!-- Lenis Smooth Scroll -->
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/lenis@1.2.3/dist/lenis.css">
-    
-    <!-- Phosphor Icons -->
-    <link rel="stylesheet" href="https://phosphoricons.com/">
-    
-    <!-- model-viewer (3D objects) -->
-    <script type="module" src="https://ajax.googleapis.com/ajax/libs/model-viewer/4.4.0/model-viewer.min.js"></script>
-    
-    <!-- GSAP -->
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/TextPlugin.min.js"></script>
-    
-    <!-- Particles.js -->
-    <script src="https://cdn.jsdelivr.net/particles.js/2.0.0/particles.min.js"></script>
-    
-    <!-- Lenis -->
-    <script src="https://cdn.jsdelivr.net/npm/lenis@1.2.3/dist/lenis.min.js"></script>
-    
-    <!-- Styles -->
-    <link rel="stylesheet" href="style.css">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ONO — La boîte nuit · Nantes</title>
+  <meta name="description" content="ONO, la boîte nuit de Nantes. Programme, lieu, horaires. Une piste, une basse, et une nuit qui se termine à l'heure qu'on choisit.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%230b0a09'/%3E%3Ctext x='32' y='47' font-family='Georgia,serif' font-size='46' font-style='italic' fill='%23d4ff3a' text-anchor='middle'%3EO%3C/text%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,700;0,6..96,900;1,6..96,400;1,6..96,700;1,6..96,900&family=Syne:wght@400;600;700;800&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
 
-    <!-- Loading Screen -->
-    <div id="loading-screen">
-        <div class="loading-content">
-            <div class="loading-logo">ONŌ</div>
-            <div class="loading-bar">
-                <div class="loading-progress"></div>
-            </div>
-            <div class="loading-text">Entrée au Temple of Groove...</div>
-        </div>
+  <!-- textures fixes -->
+  <div class="grain" aria-hidden="true"></div>
+  <div class="grain grain--fine" aria-hidden="true"></div>
+  <div class="scanlines" aria-hidden="true"></div>
+
+  <!-- curseur sur desktop -->
+  <div class="cursor" id="cursor" aria-hidden="true"><span class="cursor__dot"></span><span class="cursor__ring"></span></div>
+
+  <!-- barre de progression de scroll -->
+  <div class="progress" aria-hidden="true"><i id="progressBar"></i></div>
+
+  <!-- nav -->
+  <header class="nav" id="nav">
+    <a class="nav__logo" href="#top" data-cursor="link">
+      <span class="nav__logo-o">O</span><span class="nav__logo-n">N</span><span class="nav__logo-o2">O</span>
+    </a>
+    <nav class="nav__links" aria-label="Navigation principale">
+      <a href="#manifeste" data-cursor="link">Manifeste</a>
+      <a href="#programme" data-cursor="link">Programme</a>
+      <a href="#espace" data-cursor="link">Le lieu</a>
+      <a href="#contact" data-cursor="link">Contact</a>
+    </nav>
+    <div class="nav__actions">
+      <span class="nav__clock" id="navClock" aria-label="heure à Nantes">--:--</span>
+      <a class="btn btn--sm" href="#contact" data-cursor="link" data-magnetic>Réserver</a>
+      <button class="nav__burger" id="burger" aria-label="Ouvrir le menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <!-- menu plein écran -->
+  <div class="menu" id="menu" aria-hidden="true">
+    <nav>
+      <a href="#manifeste"><i>01</i>Manifeste</a>
+      <a href="#programme"><i>02</i>Programme</a>
+      <a href="#espace"><i>03</i>Le lieu</a>
+      <a href="#contact"><i>04</i>Contact</a>
+    </nav>
+    <p class="menu__meta">Nantes · quai de la Fosse · ven–sam 23h→</p>
+  </div>
+
+  <!-- préchargeur -->
+  <div class="preloader" id="preloader" aria-hidden="true">
+    <div class="preloader__curtain preloader__curtain--top"></div>
+    <div class="preloader__curtain preloader__curtain--bottom"></div>
+    <div class="preloader__content">
+      <span class="preloader__word">O<span>N</span>O</span>
+      <div class="preloader__counter"><i id="loadBar"></i><em><span id="loadNum">000</span> %</em></div>
+      <p class="preloader__note">LA BOÎTE NUIT — NANTES</p>
+    </div>
+  </div>
+
+  <main id="top">
+
+    <!-- ============ HERO ============ -->
+    <section class="hero">
+      <div class="hero__grid" aria-hidden="true"></div>
+      <div class="hero__glow" aria-hidden="true"></div>
+
+      <div class="hero__meta">
+        <span class="kicker reveal">N°01 — LA BOÎTE NUIT</span>
+        <span class="hero__coords reveal" style="--d:.1s">47.2184° N — 1.5386° O</span>
+      </div>
+
+      <h1 class="hero__title" aria-label="ONO">
+        <span class="ltr" data-parallax="14">O</span><span class="ltr ltr--ital" data-parallax="-26">N</span><span class="ltr" data-parallax="16">O</span>
+      </h1>
+
+      <p class="hero__sub reveal" style="--d:.35s">
+        La boîte nuit de Nantes. Une piste, une basse,
+        et une nuit qui se termine à l'heure qu'on choisit.
+      </p>
+
+      <div class="hero__foot reveal" style="--d:.5s">
+        <a class="btn btn--acid" href="#programme" data-magnetic data-cursor="link">Voir le programme</a>
+        <span class="hero__note">Ven.–Sam. · 23 h → fin de nuit · Dim. 23 h → 2 h</span>
+      </div>
+
+      <div class="hero__cue reveal" style="--d:.65s" aria-hidden="true">
+        <span>DÉFILER</span><i></i>
+      </div>
+    </section>
+
+    <!-- ============ MARQUEE ============ -->
+    <div class="marquee marquee--acid" aria-hidden="true">
+      <div class="marquee__track">
+        <span>SOIRÉES WEEK-END</span><span>·</span><span>LINE-UP HEBDOMADAIRE</span><span>·</span><span>TECHNO / HOUSE / DISCO</span><span>·</span><span>NANTES · QUAI DE LA FOSSE</span><span>·</span><span>23 H → L'AUBE</span><span>·</span>
+      </div>
     </div>
 
-    <!-- Navigation -->
-    <nav class="main-nav">
-        <div class="nav-container">
-            <a href="#hero" class="nav-logo">
-                <span class="logo-symbol">ONŌ</span>
-            </a>
-            <ul class="nav-menu">
-                <li><a href="#hero" class="nav-link active" data-section="hero">Accueil</a></li>
-                <li><a href="#events" class="nav-link" data-section="events">Événements</a></li>
-                <li><a href="#3d" class="nav-link" data-section="3d">3D</a></li>
-                <li><a href="#about" class="nav-link" data-section="about">Le Club</a></li>
-                <li><a href="#reviews" class="nav-link" data-section="reviews">Avis</a></li>
-                <li><a href="#contact" class="nav-link" data-section="contact">Contact</a></li>
-            </ul>
-            <button class="nav-toggle" aria-label="Menu">
-                <span></span><span></span><span></span>
-            </button>
+    <!-- ============ MANIFESTE ============ -->
+    <section class="manife" id="manifeste">
+      <header class="sec-head">
+        <span class="sec-no reveal">— 02</span>
+        <h2 class="sec-title reveal">Manifeste</h2>
+      </header>
+      <div class="manife__body">
+        <p class="manife__big reveal">
+          On ne vend pas des soirées.
+          <em>On ouvre la boîte, on lance la piste,</em>
+          et on laisse la nuit s'installer.
+        </p>
+        <div class="manife__side">
+          <p class="margin-note reveal" style="--d:.1s">① — Pas de code vestimentaire. Pas d'heure de fin de soirée fixe à l'avance.</p>
+          <p class="margin-note reveal" style="--d:.2s">② — La musique est le programme. Les DJ sont la ligne de fond.</p>
+          <p class="margin-note reveal" style="--d:.3s">③ — On ferme à la fin de la nuit, pas avant.</p>
+          <p class="margin-note reveal" style="--d:.4s">④ — Entrée strictement limitée à la capacité de la salle.</p>
         </div>
-    </nav>
+      </div>
+      <p class="manife__sig reveal" style="--d:.3s">— L'équipe ONO, derrière le comptoir</p>
+    </section>
 
-    <main class="page-content">
-        
-        <!-- HERO SECTION -->
-        <section class="hero-section" id="hero" aria-label="Accueil">
-            <div id="particles-js"></div>
-            <div class="hero-overlay"></div>
-            <div class="hero-inner">
-                <div class="hero-content">
-                    <div class="hero-eyebrow">
-                        <span class="eyebrow-line"></span>
-                        <span class="eyebrow-text">Temple of Groove</span>
-                    </div>
-                    <h1 class="hero-heading">
-                        <span class="hero-line-1">ONŌ</span>
-                        <span class="hero-line-2">Club</span>
-                    </h1>
-                    <p class="hero-subtitle">
-                        Un temple du groove en plein cœur de Nantes. House, Funk, Latin, Nu Disco, Deep & Melodic Techno.
-                    </p>
-                    <div class="hero-cta">
-                        <a href="#events" class="btn btn-primary">Voir les événements</a>
-                        <a href="#contact" class="btn btn-secondary">Nous contacter</a>
-                    </div>
-                    <div class="hero-info">
-                        <div class="info-item">
-                            <span class="info-icon">📍</span>
-                            <span class="info-text">10 Pl. de la Bourse, Nantes</span>
-                        </div>
-                        <div class="info-item">
-                            <span class="info-icon">🕐</span>
-                            <span class="info-text">Jeudi à samedi, 23h-6h</span>
-                        </div>
-                    </div>
-                </div>
-                <div class="hero-image">
-                    <img src="https://picsum.photos/seed/ono-hero/1200/800.jpg" alt="ONŌ Club Nantes - Temple of Groove" loading="eager" fetchpriority="high" width="1200" height="800">
-                    <div class="hero-image-overlay"></div>
-                </div>
-            </div>
-            <div class="hero-scroll-indicator">
-                <span>Scroll</span>
-                <div class="scroll-arrow"></div>
-            </div>
-        </section>
+    <!-- ============ MARQUEE ============ -->
+    <div class="marquee marquee--dark" aria-hidden="true">
+      <div class="marquee__track marquee__track--rev">
+        <span>SALLE 350 PERSONNES</span><span>·</span><span>SOIRÉES TEMPS RÉEL</span><span>·</span><span>PASS SATELLITE</span><span>·</span><span>EXTRÊME FOISON DE BASSES</span><span>·</span><span>ONO EST UNE BOÎTE COMME UNE AUTRÉ</span><span>·</span>
+      </div>
+    </div>
 
-        <!-- 3D OBJECTS SECTION -->
-        <section class="three-d-section" id="3d" aria-label="Objets 3D">
-            <div class="section-header">
-                <h2 class="section-title">Expérience 3D</h2>
-                <p class="section-intro">Explorez notre univers en 3D. Interagissez avec les modèles ci-dessous.</p>
-            </div>
-            <div class="three-d-container">
-                <div class="three-d-grid">
-                    <div class="three-d-card">
-                        <model-viewer
-                            src="https://modelviewer.dev/shared-assets/models/RobotExpressive.glb"
-                            alt="Robot DJ 3D interactif"
-                            auto-rotate
-                            camera-controls
-                            shadow-intensity="1"
-                            environment-image="neutral"
-                            exposure="1"
-                            style="width: 100%; height: 400px;"
-                            loading="lazy"
-                        ></model-viewer>
-                        <div class="three-d-label">DJ Robot</div>
-                    </div>
-                    <div class="three-d-card">
-                        <model-viewer
-                            src="https://modelviewer.dev/shared-assets/models/Astronaut.glb"
-                            alt="Astronaute 3D interactif"
-                            auto-rotate
-                            camera-controls
-                            shadow-intensity="1"
-                            environment-image="neutral"
-                            exposure="1"
-                            style="width: 100%; height: 400px;"
-                            loading="lazy"
-                        ></model-viewer>
-                        <div class="three-d-label">Performer</div>
-                    </div>
-                    <div class="three-d-card">
-                        <model-viewer
-                            src="https://modelviewer.dev/shared-assets/models/shishkebab.glb"
-                            alt="Shishkebab 3D interactif"
-                            auto-rotate
-                            camera-controls
-                            shadow-intensity="1"
-                            environment-image="neutral"
-                            exposure="1"
-                            style="width: 100%; height: 400px;"
-                            loading="lazy"
-                        ></model-viewer>
-                        <div class="three-d-label">Shishkebab</div>
-                    </div>
-                </div>
-                <div class="three-d-note">
-                    <p>Modèles 3D interactifs - Glissez pour faire tourner, zoomez avec le scroll. Modèles sous licence CC-BY (Poly by Google).</p>
-                </div>
-            </div>
-        </section>
-
-        <!-- EVENTS SECTION -->
-        <section class="events-section" id="events" aria-label="Événements">
-            <div class="section-header">
-                <h2 class="section-title">Événements</h2>
-                <p class="section-intro">Programmation musicale variée : House, Funk, Latin, Nu Disco, Deep & Melodic Techno.</p>
-            </div>
-            
-            <div class="events-grid">
-                <div class="event-card">
-                    <div class="event-image">
-                        <img src="https://picsum.photos/seed/ono-event-1/600/400.jpg" alt="Soirée Mamma Mia" loading="lazy" width="600" height="400">
-                    </div>
-                    <div class="event-body">
-                        <div class="event-date">31 Janvier 2026</div>
-                        <h3 class="event-title">Soirée Mamma Mia</h3>
-                        <p class="event-desc">Une soirée spéciale paillettes et musique disco. Ambiance festive garantie.</p>
-                        <a href="#" class="event-link">Réserver →</a>
-                    </div>
-                </div>
-                
-                <div class="event-card">
-                    <div class="event-image">
-                        <img src="https://picsum.photos/seed/ono-event-2/600/400.jpg" alt="Soirée brésilienne" loading="lazy" width="600" height="400">
-                    </div>
-                    <div class="event-body">
-                        <div class="event-date">10 Septembre 2026</div>
-                        <h3 class="event-title">Soirée Brésilienne</h3>
-                        <p class="event-desc">Baile Funk, Samba et cocktails tropicaux. Une nuit de fête avec ambiance brésilienne.</p>
-                        <a href="#" class="event-link">Réserver →</a>
-                    </div>
-                </div>
-                
-                <div class="event-card">
-                    <div class="event-image">
-                        <img src="https://picsum.photos/seed/ono-event-3/600/400.jpg" alt="La Purple Nantes Pride Edition" loading="lazy" width="600" height="400">
-                    </div>
-                    <div class="event-body">
-                        <div class="event-date">12 Juin 2026</div>
-                        <h3 class="event-title">La Purple Nantes : Pride Edition</h3>
-                        <p class="event-desc">Soirée Pride avec musique électro et ambiance festive. Célébration de la diversité.</p>
-                        <a href="#" class="event-link">Réserver →</a>
-                    </div>
-                </div>
-                
-                <div class="event-card">
-                    <div class="event-image">
-                        <img src="https://picsum.photos/seed/ono-event-4/600/400.jpg" alt="Maman & ses copines" loading="lazy" width="600" height="400">
-                    </div>
-                    <div class="event-body">
-                        <div class="event-date">19 Juin 2026</div>
-                        <h3 class="event-title">Maman & ses copines</h3>
-                        <p class="event-desc">Soirée 100% femmes. Ambiance conviviale et festive pour les mamans et leurs amies.</p>
-                        <a href="#" class="event-link">Réserver →</a>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- ABOUT SECTION -->
-        <section class="about-section" id="about" aria-label="Le Club">
-            <div class="about-inner">
-                <div class="about-image">
-                    <img src="https://picsum.photos/seed/ono-about/800/600.jpg" alt="ONŌ Club Nantes - Temple of Groove" loading="lazy" width="800" height="600">
-                </div>
-                <div class="about-content">
-                    <h2 class="about-title">ONŌ Club : Un temple du groove</h2>
-                    <p class="about-desc">
-                        ONŌ Club se démarque par sa programmation en majeur partie House, Latin, Afro, Nu Disco, Deep & Melodic Techno. 
-                        Un temple du GROOVE au cœur de la ville, attendu par de nombreux Nantais. Les jeudis RETRŌ tout style confondu, 
-                        les vendredis NEŌ avec le son du moment et les nouvelles tendances, et les samedis ONŌ dans un esprit de fête fédérateur avant tout.
-                    </p>
-                    <p class="about-desc">
-                        L'univers cosy et festif est inspiré de la culture club japonaise. L'équipe est impliquée et professionnelle : 
-                        Juliette (directrice) assure l'organisation fluide, Kirian (serveur) met une super ambiance, 
-                        et Baptista (sécurité) fait son job avec calme et professionnalisme.
-                    </p>
-                    
-                    <div class="about-stats">
-                        <div class="stat-item">
-                            <div class="stat-number">23h-6h</div>
-                            <div class="stat-label">Horaires</div>
-                        </div>
-                        <div class="stat-item">
-                            <div class="stat-number">10</div>
-                            <div class="stat-label">Place de la Bourse</div>
-                        </div>
-                        <div class="stat-item">
-                            <div class="stat-number">3.3/5</div>
-                            <div class="stat-label">Note Google</div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- REVIEWS SECTION -->
-        <section class="reviews-section" id="reviews" aria-label="Avis">
-            <div class="section-header">
-                <h2 class="section-title">Ce que disent nos clients</h2>
-                <p class="section-intro">Extraits d'avis Google.</p>
-            </div>
-            <div class="reviews-container">
-                <article class="review-card">
-                    <blockquote class="review-text">"Franchement, le Ono fait partie des rares clubs où tu sais que tu vas passer une bonne soirée sans mauvaise surprise. L'ambiance est cool, le public est varié et la programmation musicale est toujours bien choisie."</blockquote>
-                    <p class="review-author">— Google Avis, 2026</p>
-                </article>
-                <article class="review-card">
-                    <blockquote class="review-text">"Super soirée ! Ambiance au top, excellente musique et une équipe vraiment sympa. Mention spéciale à Kirian, serveur au top, très pro et super agréable. On s'est éclatés, je recommande à 100 % pour sortir à Nantes !"</blockquote>
-                    <p class="review-author">— Google Avis, 2026</p>
-                </article>
-                <article class="review-card">
-                    <blockquote class="review-text">"Gros + pour l'équipe : Juliette, la directrice, est hyper impliquée et ça se ressent dans l'organisation générale, tout est fluide et bien géré. Kirian en salle met une super ambiance et sait vraiment mettre les gens à l'aise."</blockquote>
-                    <p class="review-author">— Google Avis, 2026</p>
-                </article>
-                <article class="review-card">
-                    <blockquote class="review-text">"Un vrai spot incontournable. On s'amuse, on se sent en confiance, et on a juste envie de revenir le week-end suivant."</blockquote>
-                    <p class="review-author">— Google Avis, 2026</p>
-                </article>
-            </div>
-        </section>
-
-        <!-- CONTACT SECTION -->
-        <section class="contact-section" id="contact" aria-label="Contact">
-            <div class="section-header">
-                <h2 class="section-title">Contact</h2>
-                <p class="section-intro">10 Pl. de la Bourse, 44000 Nantes</p>
-            </div>
-            <div class="contact-wrapper">
-                <div class="contact-info">
-                    <h3>Adresse</h3>
-                    <p>10 Place de la Bourse</p>
-                    <p>44000 Nantes, France</p>
-                    
-                    <h3>Horaires</h3>
-                    <p>Jeudi à samedi</p>
-                    <p>23h - 6h</p>
-                    
-                    <h3>Téléphone</h3>
-                    <p>+33 2 59 16 30 98</p>
-                    
-                    <h3>Email</h3>
-                    <p>contact@ono-nantes.fr</p>
-                    
-                    <a href="https://www.google.com/maps/search/?api=1&query=10+Place+de+la+Bourse+44000+Nantes" class="btn-map" target="_blank">Voir sur Google Maps</a>
-                </div>
-                
-                <form class="contact-form">
-                    <div class="form-group">
-                        <label for="name">Votre nom</label>
-                        <input type="text" id="name" required placeholder="Votre prénom">
-                    </div>
-                    <div class="form-group">
-                        <label for="email">Votre email</label>
-                        <input type="email" id="email" required placeholder="votre@email.com">
-                    </div>
-                    <div class="form-group">
-                        <label for="message">Votre message</label>
-                        <textarea id="message" rows="3" placeholder="Dis-nous ce que vous cherchez..." required></textarea>
-                    </div>
-                    <button type="submit" class="btn-submit">Envoyer votre demande</button>
-                </form>
-            </div>
-        </section>
-
-    </main>
-
-    <footer class="site-footer">
-        <div class="footer-content">
-            <div class="footer-links">
-                <a href="#hero">Accueil</a>
-                <a href="#events">Événements</a>
-                <a href="#3d">3D</a>
-                <a href="#about">Le Club</a>
-                <a href="#reviews">Avis</a>
-                <a href="#contact">Contact</a>
-            </div>
-            <p class="footer-copyright">© ONŌ Club • 10 Pl. de la Bourse, 44000 Nantes • Tous droits réservés</p>
+    <!-- ============ PROGRAMMATION ============ -->
+    <section class="programme" id="programme">
+      <header class="sec-head sec-head--row">
+        <div>
+          <span class="sec-no reveal">— 03</span>
+          <h2 class="sec-title reveal">Programme</h2>
         </div>
-    </footer>
+        <p class="sec-intro reveal" style="--d:.1s">
+          Les soirées à venir, une à une. La liste est courte,
+          et elle se mérite. Réservation recommandée.
+        </p>
+      </header>
 
-    <!-- Scripts -->
-    <script src="script.js"></script>
-</body>
+      <div class="filters reveal" style="--d:.15s" role="group" aria-label="Filtrer la programmation">
+        <button class="chip is-on" data-filter="tous">Tout</button>
+        <button class="chip" data-filter="house">House</button>
+        <button class="chip" data-filter="disco">Disco</button>
+        <button class="chip" data-filter="techno">Techno</button>
+        <button class="chip" data-filter="live">Live</button>
+      </div>
+
+      <ul class="programme__list" id="programmeList">
+
+        <li class="row reveal" data-tags="house disco" style="--d:.05s">
+          <span class="row__idx">01</span>
+          <div class="row__main">
+            <span class="row__date">Sa 05.12.26 · 22 h</span>
+            <h3 class="row__title">NUIT ONO — INAUGURATION</h3>
+            <span class="row__artists">ONO All Stars · K-Ray · Noa Vega</span>
+          </div>
+          <span class="row__tags">HOUSE / DISCO</span>
+          <span class="row__arrow" aria-hidden="true">→</span>
+          <span class="stamp">COMPLET</span>
+        </li>
+
+        <li class="row reveal" data-tags="house disco" style="--d:.1s">
+          <span class="row__idx">02</span>
+          <div class="row__main">
+            <span class="row__date">Sa 12.12.26 · 23 h</span>
+            <h3 class="row__title">ROULEMENT</h3>
+            <span class="row__artists">Mantra b2b Senbe</span>
+          </div>
+          <span class="row__tags">HOUSE / DISCO</span>
+          <span class="row__arrow" aria-hidden="true">→</span>
+          <span class="stamp stamp--hot">HOT</span>
+        </li>
+
+        <li class="row reveal" data-tags="techno" style="--d:.15s">
+          <span class="row__idx">03</span>
+          <div class="row__main">
+            <span class="row__date">Sa 19.12.26 · 23 h</span>
+            <h3 class="row__title">LOW PRESSURE</h3>
+            <span class="row__artists">La Bass · Feu Calme</span>
+          </div>
+          <span class="row__tags">TECHNO</span>
+          <span class="row__arrow" aria-hidden="true">→</span>
+        </li>
+
+        <li class="row reveal" data-tags="disco techno" style="--d:.2s">
+          <span class="row__idx">04</span>
+          <div class="row__main">
+            <span class="row__date">Ve 26.12.26 · 22 h → 06 h</span>
+            <h3 class="row__title">NUIT BLANCHE — RÉVEILLON</h3>
+            <span class="row__artists">Collectif ONO · 2 DJ, 2 platines, 1 nuit</span>
+          </div>
+          <span class="row__tags">DISCO / TECHNO</span>
+          <span class="row__arrow" aria-hidden="true">→</span>
+          <span class="stamp">ÉVÉNEMENT</span>
+        </li>
+
+        <li class="row reveal" data-tags="live techno" style="--d:.25s">
+          <span class="row__idx">05</span>
+          <div class="row__main">
+            <span class="row__date">Sa 02.01.27 · 23 h</span>
+            <h3 class="row__title">REPRÉSENTATION</h3>
+            <span class="row__artists">Senbe &amp; La Bass · live puis DJ set</span>
+          </div>
+          <span class="row__tags">LIVE / TECHNO</span>
+          <span class="row__arrow" aria-hidden="true">→</span>
+        </li>
+
+        <li class="row reveal" data-tags="techno house" style="--d:.3s">
+          <span class="row__idx">06</span>
+          <div class="row__main">
+            <span class="row__date">Sa 09.01.27 · 23 h</span>
+            <h3 class="row__title">DOUBLE SEAU</h3>
+            <span class="row__artists">4 h de mix, sans interruption</span>
+          </div>
+          <span class="row__tags">TECHNO / HOUSE</span>
+          <span class="row__arrow" aria-hidden="true">→</span>
+        </li>
+
+      </ul>
+      <p class="programme__note reveal">Le programme est mis à jour en temps réel. Les soirées peuvent démarrer avant ou après l'heure indiquée.</p>
+    </section>
+
+    <!-- ============ ESPACE ============ -->
+    <section class="espace" id="espace">
+      <header class="sec-head">
+        <span class="sec-no reveal">— 04</span>
+        <h2 class="sec-title reveal">Le lieu</h2>
+      </header>
+
+      <div class="stats">
+        <div class="stat reveal"><b data-count="350" data-suffix="">0</b><span>Personnes max</span></div>
+        <div class="stat reveal" style="--d:.08s"><b data-count="2019" data-suffix="">0</b><span>Ouvert depuis</span></div>
+        <div class="stat reveal" style="--d:.16s"><b data-count="4" data-suffix="">0</b><span>Soirées / mois</span></div>
+        <div class="stat reveal" style="--d:.24s"><b data-count="5" data-suffix=" h">0</b><span>Amplitude maximale</span></div>
+      </div>
+
+      <div class="espace__grid">
+        <article class="ticket reveal">
+          <span class="ticket__tag">HORAIRES</span>
+          <h3 class="ticket__title">La boîte, ses ouvertures</h3>
+          <ul class="ticket__list">
+            <li><i>VEN</i><b>23 h → 4 h</b></li>
+            <li><i>SAM</i><b>23 h → 4 h</b></li>
+            <li><i>DIMANCHE</i><b>23 h → 2 h</b></li>
+            <li><i>AU SUIVI</i><b>Fin de nuit</b></li>
+          </ul>
+        </article>
+
+        <article class="info-card reveal" style="--d:.1s">
+          <span class="tape tape--l">FICHON</span>
+          <span class="tape tape--r">RENSEIGNEMENTS</span>
+          <h3 class="info-card__title">Comment y entrer</h3>
+          <p class="info-card__line"><i>ADRESSE</i><b>14 quai de la Fosse, 44 000 Nantes</b></p>
+          <p class="info-card__line"><i>ACCÈS</i><b>Tram 1 — arrêt Commerce, 3 min à pied</b></p>
+          <p class="info-card__line"><i>ENTRÉE</i><b>Sur réservation &amp; passage en liste le soir même</b></p>
+          <p class="info-card__line"><i>CONTACT</i><b><a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="93f0fcfde7f2f0e7d3fcfdfcbefdf2fde7f6e0bdf5e1">[email&#160;protected]</a> · +33 2 40 00 00 00</b></p>
+        </article>
+      </div>
+    </section>
+
+    <!-- ============ GALLERY ============ -->
+    <section class="gallery">
+      <header class="sec-head">
+        <span class="sec-no reveal">— 05</span>
+        <h2 class="sec-title reveal">L'espace, en images</h2>
+      </header>
+      <div class="gallery__grid">
+        <figure class="tile reveal t1" data-cursor="view">
+          <span class="tile__num">N°01</span>
+          <figcaption><b>LA PISTE</b><i>Soleil de minuit, pas de lumière de journée</i></figcaption>
+        </figure>
+        <figure class="tile reveal t2" style="--d:.08s" data-cursor="view">
+          <span class="tile__num">N°02</span>
+          <figcaption><b>LE BAR</b><i>Comptoir en zinc, verres en équilibre</i></figcaption>
+        </figure>
+        <figure class="tile reveal t3" style="--d:.16s" data-cursor="view">
+          <span class="tile__num">N°03</span>
+          <figcaption><b>LA TERRASSE</b><i>Sur le quai, pour l'échappée de l'air</i></figcaption>
+        </figure>
+        <figure class="tile reveal t4" style="--d:.24s" data-cursor="view">
+          <span class="tile__num">N°04</span>
+          <figcaption><b>LE SALON</b><i>Coins calmes, pour les conversations</i></figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- ============ CONTACT ============ -->
+    <section class="contact" id="contact">
+      <div class="contact__big reveal" aria-hidden="true">
+        <span>O</span><span>N</span><span>O</span>
+      </div>
+      <div class="contact__grid">
+        <div class="reveal">
+          <span class="kicker">— RÉSERVATION</span>
+          <a class="btn btn--acid btn--xl" href="/cdn-cgi/l/email-protection#89eae6e7fde8eafdc9e6e7e6a4e7e8e7fdecfaa7effb" data-magnetic data-cursor="link"><span class="__cf_email__" data-cfemail="ec8f8382988d8f98ac838283c1828d8298899fc28a9e">[email&#160;protected]</span></a>
+          <p class="contact__sub">Réservations par mail, du lundi au jeudi. Passage en liste le vendredi et le samedi à partir de 22 h.</p>
+        </div>
+        <div class="reveal" style="--d:.1s">
+          <span class="kicker">— LIEU</span>
+          <p class="contact__line"><b>ONO — La boîte nuit</b></p>
+          <p class="contact__line">14 quai de la Fosse</p>
+          <p class="contact__line">44 000 Nantes</p>
+          <p class="contact__line contact__line--mono">47.2184° N — 1.5386° O</p>
+        </div>
+        <div class="reveal" style="--d:.2s">
+          <span class="kicker">— NANTES, RIGHT NOW</span>
+          <p class="contact__clock" id="contactClock">--:--</p>
+          <p class="contact__sub">Heure locale. La boîte ouvre à 23 h.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <div class="marquee marquee--acid" aria-hidden="true">
+      <div class="marquee__track marquee__track--rev">
+        <span>ONO</span><span>·</span><span>NANTES</span><span>·</span><span>LA BOÎTE NUIT</span><span>·</span><span>DE 23 H À L'AUBE</span><span>·</span>
+      </div>
+    </div>
+    <div class="foot__row">
+      <span>© <span id="year">2026</span> ONO — La boîte nuit · Nantes</span>
+      <span class="foot__sig">Site conçu sur place, à Ancenis &amp; Nantes. Pas de template.</span>
+    </div>
+  </footer>
+
+  <script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script src="js/main.js"></script>
+<script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a6196185cb9e7a75',t:'MTc5NTg2ODk5NQ=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a6196185cb9e7a75',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
 </html>
