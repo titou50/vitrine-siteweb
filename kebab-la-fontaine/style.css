@@ -1,19 +1,20 @@
 /* ==========================================================================
    Kebab La Fontaine - Young, Pop, Simple, Aesthetic
-   Using: Web Design System (anti-IA) + Lenis + GSAP
+   Color Harmony: Complementary (rose ↔ teal) with 60-30-10 rule
    ========================================================================== */
 
 /* --- CSS Variables --- */
 :root {
-    --bg: #FFFFFF;
-    --bg-alt: #F8F9FA;
-    --text: #1A1A2E;
-    --muted: #6B7280;
-    --accent: #FF6B6B;
-    --accent-hover: #FF5252;
-    --secondary: #4ECDC4;
-    --tertiary: #FFE66D;
-    --border: #E5E7EB;
+    /* Color Harmony: 60-30-10 Rule */
+    --bg: #FFFFFF;              /* 60% dominant - white */
+    --bg-alt: #F8F9FA;          /* 30% secondary - very light gray */
+    --text: #1A1A2E;            /* near black for readability */
+    --muted: #6B7280;           /* neutral gray */
+    --accent: #FF6B6B;           /* 10% accent - coral pink (vivid) */
+    --accent-hover: #FF5252;     /* darker accent for hover */
+    --secondary: #4ECDC4;        /* teal - complementary to pink */
+    --tertiary: #FFE66D;         /* yellow - tertiary accent */
+    --border: #E5E7EB;           /* subtle border */
     --focus-ring: #FF6B6B;
     --surface: #FFFFFF;
 }
@@ -169,7 +170,7 @@ img {
     align-items: center;
     justify-content: center;
     padding: 6rem 2rem 4rem;
-    background: linear-gradient(135deg, #FFF5F5 0%, #F0FFF4 50%, #F0F9FF 100%);
+    background: var(--bg);
 }
 
 .hero-inner {
@@ -199,10 +200,6 @@ img {
 .hero-line-1 {
     display: block;
     color: var(--accent);
-    background: linear-gradient(135deg, var(--accent) 0%, var(--secondary) 100%);
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-    background-clip: text;
 }
 
 .hero-line-2 {
@@ -239,12 +236,13 @@ img {
 }
 
 .btn-primary {
-    background: linear-gradient(135deg, var(--accent) 0%, var(--secondary) 100%);
+    background: var(--accent);
     color: #fff;
     box-shadow: 0 4px 15px rgba(255, 107, 107, 0.3);
 }
 
 .btn-primary:hover {
+    background: var(--accent-hover);
     transform: translateY(-2px);
     box-shadow: 0 8px 25px rgba(255, 107, 107, 0.4);
 }
@@ -265,7 +263,7 @@ img {
     position: relative;
     overflow: hidden;
     border-radius: 24px;
-    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.1);
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.08);
 }
 
 .hero-image img {
@@ -276,7 +274,7 @@ img {
 }
 
 .hero-image:hover img {
-    transform: scale(1.05);
+    transform: scale(1.03);
 }
 
 /* --- MENU SECTION --- */
@@ -342,7 +340,7 @@ img {
 }
 
 .menu-card:hover .menu-card-image img {
-    transform: scale(1.1);
+    transform: scale(1.05);
 }
 
 .menu-card-body {
@@ -562,7 +560,7 @@ img {
 .btn-submit {
     width: 100%;
     padding: 0.875rem;
-    background: linear-gradient(135deg, var(--accent) 0%, var(--secondary) 100%);
+    background: var(--accent);
     color: #fff;
     border: none;
     border-radius: 8px;
@@ -574,6 +572,7 @@ img {
 }
 
 .btn-submit:hover {
+    background: var(--accent-hover);
     transform: translateY(-2px);
     box-shadow: 0 8px 24px rgba(255, 107, 107, 0.3);
 }
@@ -581,7 +580,7 @@ img {
 .btn-map {
     display: inline-block;
     padding: 0.75rem 1.5rem;
-    background: linear-gradient(135deg, var(--accent) 0%, var(--secondary) 100%);
+    background: var(--accent);
     color: #fff;
     border-radius: 8px;
     font-family: 'Sora', sans-serif;
