@@ -65,6 +65,16 @@ Les sites de test sont organisés dans des dossiers individuels pour faciliter l
 - **Font Display** : Sora + Inter
 - **Couleurs** : `#F5F5F0` (fond), `#4A332A` (accent), `#6B5B4A` (secondaire)
 
+## 🌐 Déploiement
+
+Ce repo est déployé sur Vercel et accessible à l'adresse :
+**https://vitrine-siteweb.vercel.app/**
+
+### URLs déployées :
+- **Vitrine principale** : https://vitrine-siteweb.vercel.app/
+- **Kebab La Fontaine** : https://vitrine-siteweb.vercel.app/kebab-la-fontaine
+- **ONŌ Club** : https://vitrine-siteweb.vercel.app/ono-club
+
 ## 📫 Contact
 
 Pour toute question sur le skill ou les sites web, n'hésitez pas à me contacter.
