@@ -409,6 +409,36 @@ if (contactForm) {
     });
 }
 
+// --- 3D Model Animations ---
+const modelViewers = document.querySelectorAll('model-viewer');
+
+modelViewers.forEach((mv, index) => {
+    gsap.from(mv, {
+        scrollTrigger: {
+            trigger: mv,
+            start: 'top 85%',
+            toggleActions: 'play none none none'
+        },
+        opacity: 0,
+        scale: 0.8,
+        duration: 0.8,
+        delay: index * 0.2,
+        ease: 'back.out(1.7)'
+    });
+    
+    // Add subtle rotation on scroll
+    gsap.to(mv, {
+        scrollTrigger: {
+            trigger: mv,
+            start: 'top 80%',
+            end: 'bottom 20%',
+            scrub: 1
+        },
+        rotationY: 15,
+        ease: 'none'
+    });
+});
+
 // --- Lenis + ScrollTrigger Integration ---
 lenis.on('scroll', ScrollTrigger.update);
 
