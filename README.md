@@ -41,10 +41,10 @@ Les sites de test sont organisés dans des dossiers individuels pour faciliter l
 
 ### Kebab La Fontaine - Nantes
 - **Dossier** : `kebab-la-fontaine/`
-- **Type** : Site vitrine premium de restaurant kebab
+- **Type** : Site vitrine de restaurant kebab - Young, Pop, Simple, Aesthetic
 - **Adresse** : 48 Rue Maréchal Joffre, 44000 Nantes
-- **Description** : Design premium avec motion design avancé (Lenis, GSAP, ScrollTrigger, Particles.js, Curtain.js). Palette `#1A1612` (fond), `#E8A87C` (accent). Typographie Cormorant Garamond + DM Sans. Animations orchestrées, parallax, text reveal, custom cursor.
-- **Techniques démontrées** : Lenis smooth scroll, GSAP ScrollTrigger, Particles.js, Curtain.js, loading screen animé, parallax, text reveal, hover micro-interactions, custom cursor, prefers-reduced-motion respect.
+- **Description** : Design "young, pop, simple, aesthetic" avec palette vibrante (`#FFFFFF` fond, `#FF6B6B` accent coral pink, `#4ECDC4` teal, `#FFE66D` yellow). Typographie Sora + Inter. Layout épuré, beaucoup d'espace blanc, animations subtiles.
+- **Techniques démontrées** : Lenis smooth scroll, GSAP ScrollTrigger, fade-in animations, hover micro-interactions, prefers-reduced-motion respect, layout responsive.
 - **Ressources utilisées** : Unsplash (images), Google Fonts (typographie), Phosphor (icônes)
 
 ### ONŌ Club - Nantes

@@ -9,7 +9,7 @@
     <!-- Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400&family=DM+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700;800&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
     
     <!-- Lenis Smooth Scroll -->
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/lenis@1.2.3/dist/lenis.css">
@@ -21,12 +21,6 @@
     <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
     
-    <!-- Particles.js -->
-    <script src="https://cdn.jsdelivr.net/particles.js/2.0.0/particles.min.js"></script>
-    
-    <!-- Curtain.js -->
-    <script src="https://unpkg.com/curtain.js@0.1.0/dist/curtain.min.js"></script>
-    
     <!-- Lenis -->
     <script src="https://cdn.jsdelivr.net/npm/lenis@1.2.3/dist/lenis.min.js"></script>
     
@@ -35,25 +29,10 @@
 </head>
 <body>
 
-    <!-- Loading Screen -->
-    <div id="loading-screen">
-        <div class="loading-content">
-            <div class="loading-logo">La Fontaine</div>
-            <div class="loading-bar">
-                <div class="loading-progress"></div>
-            </div>
-            <div class="loading-text">Préparation de votre expérience...</div>
-        </div>
-    </div>
-
-    <!-- Curtain Transition -->
-    <div id="curtain"></div>
-
     <!-- Navigation -->
     <nav class="main-nav">
         <div class="nav-container">
             <a href="#hero" class="nav-logo">
-                <span class="logo-symbol">LF</span>
                 <span class="logo-name">La Fontaine</span>
             </a>
             <ul class="nav-menu">
@@ -73,29 +52,23 @@
         
         <!-- HERO SECTION -->
         <section class="hero-section" id="hero" aria-label="Accueil">
-            <div id="particles-js"></div>
-            <div class="hero-overlay"></div>
             <div class="hero-inner">
                 <div class="hero-content">
                     <h1 class="hero-heading">
                         <span class="hero-line-1">La Fontaine</span>
-                        <span class="hero-line-2">Kebab artisanal à Nantes</span>
+                        <span class="hero-line-2">Kebab artisanal</span>
                     </h1>
                     <p class="hero-subtitle">
-                        48 Rue Maréchal Joffre • Nantes • Kebabs artisanaux, frites maison, sauces maison
+                        Kebabs artisanaux, frites maison, sauces maison. Nantes, 48 Rue Maréchal Joffre.
                     </p>
                     <div class="hero-cta">
-                        <a href="#menu" class="btn btn-primary">Découvrir le menu</a>
+                        <a href="#menu" class="btn btn-primary">Voir le menu</a>
                         <a href="#contact" class="btn btn-secondary">Nous contacter</a>
                     </div>
                 </div>
                 <div class="hero-image">
-                    <img src="https://picsum.photos/seed/kebab-hero/1200/800.jpg" alt="Kebab La Fontaine Nantes - kebab artisanal" loading="eager" fetchpriority="high" width="1200" height="800">
+                    <img src="https://picsum.photos/seed/kebab-pop/800/600.jpg" alt="Kebab La Fontaine Nantes" loading="eager" fetchpriority="high" width="800" height="600">
                 </div>
-            </div>
-            <div class="hero-scroll-indicator">
-                <span>Scroll</span>
-                <div class="scroll-arrow"></div>
             </div>
         </section>
 
@@ -109,44 +82,44 @@
             <div class="menu-grid">
                 <div class="menu-card">
                     <div class="menu-card-image">
-                        <img src="https://picsum.photos/seed/kebab-classic/600/400.jpg" alt="Kebab classique" loading="lazy" width="600" height="400">
+                        <img src="https://picsum.photos/seed/kebab-classic/400/300.jpg" alt="Kebab classique" loading="lazy" width="400" height="300">
                     </div>
                     <div class="menu-card-body">
                         <h3 class="menu-card-title">Kebab Classique</h3>
-                        <p class="menu-card-desc">Viande de kebab, frites maison, sauce blanche maison. Le classique qui ne déçoit jamais.</p>
+                        <p class="menu-card-desc">Viande de kebab, frites maison, sauce blanche maison.</p>
                         <div class="menu-card-price">8,50€</div>
                     </div>
                 </div>
                 
                 <div class="menu-card">
                     <div class="menu-card-image">
-                        <img src="https://picsum.photos/seed/kebab-tacos/600/400.jpg" alt="Tacos" loading="lazy" width="600" height="400">
+                        <img src="https://picsum.photos/seed/kebab-tacos/400/300.jpg" alt="Tacos" loading="lazy" width="400" height="300">
                     </div>
                     <div class="menu-card-body">
                         <h3 class="menu-card-title">Tacos</h3>
-                        <p class="menu-card-desc">Tacos maison avec viande grillée, fromage fondu, sauce au choix. Generous et savoureux.</p>
+                        <p class="menu-card-desc">Tacos maison avec viande grillée, fromage fondu, sauce au choix.</p>
                         <div class="menu-card-price">9,50€</div>
                     </div>
                 </div>
                 
                 <div class="menu-card">
                     <div class="menu-card-image">
-                        <img src="https://picsum.photos/seed/kebab-vege/600/400.jpg" alt="Sandwich végétarien" loading="lazy" width="600" height="400">
+                        <img src="https://picsum.photos/seed/kebab-vege/400/300.jpg" alt="Sandwich végétarien" loading="lazy" width="400" height="300">
                     </div>
                     <div class="menu-card-body">
                         <h3 class="menu-card-title">Sandwich Végétarien</h3>
-                        <p class="menu-card-desc">Légumes frais, fromage, sauce blanche maison. Option végétarienne généreuse.</p>
+                        <p class="menu-card-desc">Légumes frais, fromage, sauce blanche maison.</p>
                         <div class="menu-card-price">7,50€</div>
                     </div>
                 </div>
                 
                 <div class="menu-card">
                     <div class="menu-card-image">
-                        <img src="https://picsum.photos/seed/kebab-frites/600/400.jpg" alt="Frites maison" loading="lazy" width="600" height="400">
+                        <img src="https://picsum.photos/seed/kebab-frites/400/300.jpg" alt="Frites maison" loading="lazy" width="400" height="300">
                     </div>
                     <div class="menu-card-body">
                         <h3 class="menu-card-title">Frites Maison</h3>
-                        <p class="menu-card-desc">Frites maison cuites à la perfection. Croustillantes à l'extérieur, fondantes à l'intérieur.</p>
+                        <p class="menu-card-desc">Frites maison cuites à la perfection. Croustillantes à l'extérieur.</p>
                         <div class="menu-card-price">3,50€</div>
                     </div>
                 </div>
@@ -161,20 +134,14 @@
         <section class="about-section" id="about" aria-label="À propos">
             <div class="about-inner">
                 <div class="about-image">
-                    <img src="https://picsum.photos/seed/kebab-about/800/600.jpg" alt="La Fontaine Nantes - intérieur" loading="lazy" width="800" height="600">
+                    <img src="https://picsum.photos/seed/kebab-about/600/400.jpg" alt="La Fontaine Nantes - intérieur" loading="lazy" width="600" height="400">
                 </div>
                 <div class="about-content">
                     <h2 class="about-title">La Fontaine, un kebab comme à la maison</h2>
                     <p class="about-desc">
                         Situé au 48 Rue Maréchal Joffre à Nantes, La Fontaine est un établissement de restauration rapide 
-                        apprécié pour sa situation géographique idéale et sa qualité. Offrant un cadre moderne et accueillant, 
-                        il propose une carte variée et alléchante. Les produits frais et de qualité sont mis à l'honneur, 
+                        apprécié pour sa situation géographique idéale et sa qualité. Les produits frais et de qualité sont mis à l'honneur, 
                         garantissant une expérience culinaire savoureuse.
-                    </p>
-                    <p class="about-desc">
-                        L'équipe, dynamique et professionnelle, s'attache à vous offrir un service rapide et efficace. 
-                        Avec ses prix compétitifs et son ambiance agréable, La Fontaine est une adresse incontournable 
-                        pour une pause déjeuner rapide ou un repas sur le pouce à Nantes.
                     </p>
                     
                     <div class="about-stats">
@@ -203,19 +170,15 @@
             </div>
             <div class="reviews-container">
                 <article class="review-card">
-                    <blockquote class="review-text">"Jamais vu un kebab pareil, une prestation incroyable, un vrai régal, kebab excellent, bien garni, avec une viande vraiment savoureuse. Les portions étaient généreuses et tout était parfaitement préparé, les sauces, vraiment délicieuses !"</blockquote>
+                    <blockquote class="review-text">"Jamais vu un kebab pareil, une prestation incroyable, un vrai régal, kebab excellent, bien garni, avec une viande vraiment savoureuse."</blockquote>
                     <p class="review-author">— Google Avis, 2026</p>
                 </article>
                 <article class="review-card">
-                    <blockquote class="review-text">"Un bon kebab nantais. Accueil sympathique, bon rapport qualité/prix. Les frites maison sont très bonnes. La sauce blanche maison est très bonne également. Le service est très rapide."</blockquote>
+                    <blockquote class="review-text">"Un bon kebab nantais. Accueil sympathique, bon rapport qualité/prix. Les frites maison sont très bonnes."</blockquote>
                     <p class="review-author">— Google Avis, 2026</p>
                 </article>
                 <article class="review-card">
-                    <blockquote class="review-text">"Très bon kebab/tacos, très bon accueil. Je recommande."</blockquote>
-                    <p class="review-author">— Google Avis, 2026</p>
-                </article>
-                <article class="review-card">
-                    <blockquote class="review-text">"Sans doute le meilleur kebab de Nantes ! Nous y allons depuis 5 ans dès que nous allons à Nantes et c'est toujours aussi délicieux. Une ambiance toujours très familiale avec des gérants au top."</blockquote>
+                    <blockquote class="review-text">"Sans doute le meilleur kebab de Nantes ! Nous y allons depuis 5 ans et c'est toujours aussi délicieux."</blockquote>
                     <p class="review-author">— Google Avis, 2026</p>
                 </article>
             </div>
@@ -234,8 +197,7 @@
                     <p>44000 Nantes</p>
                     
                     <h3>Horaires</h3>
-                    <p>Lundi au Samedi</p>
-                    <p>10:30 - 15:00 / 18:00 - 02:00</p>
+                    <p>Lundi au Samedi : 10:30 - 15:00 / 18:00 - 02:00</p>
                     <p>Dimanche : 18:00 - 02:00</p>
                     
                     <h3>Paiements</h3>
@@ -257,7 +219,7 @@
                         <label for="message">Votre message</label>
                         <textarea id="message" rows="3" placeholder="Dis-nous ce que vous cherchez..." required></textarea>
                     </div>
-                    <button type="submit" class="btn-submit">Envoyer votre demande</button>
+                    <button type="submit" class="btn-submit">Envoyer</button>
                 </form>
             </div>
         </section>
