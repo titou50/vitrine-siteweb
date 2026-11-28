@@ -25,9 +25,8 @@ Un système complet et répété pour créer des sites web qui ne ressemblent pa
 ### 🛠️ Ressources Intégrées
 - **Lenis** : Scroll smooth (6ko)
 - **Curtain.js** : Transitions orchestrées
-- **Particles.js** : Effets CTA (1 élément max)
+- **Impeccable** : 30+ détecteurs anti-patterns
 - **Recent.design** : Veille tendance
-- **Impeccable** : 30+ détecteurs auto
 - **Refero.design** : Bibliothèque recherche design
 
 ### 📋 Workflow 4 Passes
@@ -38,27 +37,24 @@ Un système complet et répété pour créer des sites web qui ne ressemblent pa
 
 ## 🌿 Sites Web de Test
 
-### ONŌ Club - Nantes
-- **Type** : Site vitrine premium de boîte de nuit
-- **Adresse** : 10 Pl. de la Bourse, 44000 Nantes
-- **Fichier** : `ono-club.html`
-- **Description** : Design premium avec motion design avancé (Lenis, GSAP, ScrollTrigger, Particles.js). Palette `#0D0D1A` (fond), `#FF2D75` (accent neon pink), `#00F5D4` (accent cyan). Typographie Syne + Outfit. Animations orchestrées, parallax, text reveal, custom cursor, particles background.
-- **Techniques démontrées** : Lenis smooth scroll, GSAP ScrollTrigger, Particles.js, loading screen animé, parallax, text reveal, hover micro-interactions, custom cursor, prefers-reduced-motion respect, gradient text, counter animations.
-- **Ressources utilisées** : Unsplash (images), Google Fonts (typographie), Phosphor (icônes)
-- **Univers** : "Temple of Groove" - House, Funk, Latin, Nu Disco, Deep & Melodic Techno. Inspiration culture club japonaise.
+Les sites de test sont organisés dans des dossiers individuels pour faciliter le déploiement et la maintenance.
 
 ### Kebab La Fontaine - Nantes
+- **Dossier** : `kebab-la-fontaine/`
 - **Type** : Site vitrine premium de restaurant kebab
 - **Adresse** : 48 Rue Maréchal Joffre, 44000 Nantes
-- **Fichier** : `kebab-la-fontaine.html`
 - **Description** : Design premium avec motion design avancé (Lenis, GSAP, ScrollTrigger, Particles.js, Curtain.js). Palette `#1A1612` (fond), `#E8A87C` (accent). Typographie Cormorant Garamond + DM Sans. Animations orchestrées, parallax, text reveal, custom cursor.
 - **Techniques démontrées** : Lenis smooth scroll, GSAP ScrollTrigger, Particles.js, Curtain.js, loading screen animé, parallax, text reveal, hover micro-interactions, custom cursor, prefers-reduced-motion respect.
 - **Ressources utilisées** : Unsplash (images), Google Fonts (typographie), Phosphor (icônes)
 
-### Brocante LAURENCE
-- **Type** : Site vitrine de brocante à Honfleur
-- **URL** : [dulilo05092019-dot.github.io/BROCANTE-LAURENCE/](https://dulilo05092019-dot.github.io/BROCANTE-LAURENCE/)
-- **Description** : Design "lumineux et artisanal" avec charte graphique unique (fond `#F5F5F0`, accent `#4A332A`, typographie Playfair Display + Merriweather). Évite tous les codes IA habituels.
+### ONŌ Club - Nantes
+- **Dossier** : `ono-club/`
+- **Type** : Site vitrine premium de boîte de nuit
+- **Adresse** : 10 Pl. de la Bourse, 44000 Nantes
+- **Description** : Design premium avec motion design avancé (Lenis, GSAP, ScrollTrigger, Particles.js). Palette `#0D0D1A` (fond), `#FF2D75` (accent neon pink), `#00F5D4` (accent cyan). Typographie Syne + Outfit. Animations orchestrées, parallax, text reveal, custom cursor, particles background.
+- **Techniques démontrées** : Lenis smooth scroll, GSAP ScrollTrigger, Particles.js, loading screen animé, parallax, text reveal, hover micro-interactions, custom cursor, prefers-reduced-motion respect, gradient text, counter animations.
+- **Ressources utilisées** : Unsplash (images), Google Fonts (typographie), Phosphor (icônes)
+- **Univers** : "Temple of Groove" - House, Funk, Latin, Nu Disco, Deep & Melodic Techno. Inspiration culture club japonaise.
 
 ## 🛠️ Technologies Utilisées
 
@@ -73,4 +69,4 @@ Pour toute question sur le skill ou les sites web, n'hésitez pas à me contacte
 
 ---
 
-Dernière mise à jour : 27 novembre 2026
+Dernière mise à jour : 28 novembre 2026

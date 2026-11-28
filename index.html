@@ -19,7 +19,7 @@
         
         <!-- Section Compétences -->
         <section class="skills-section">
-            <h2 class="section-title">🎯 Mon Skill Design</h2>
+            <h2 class="section-title">Mon Skill Design</h2>
             <p class="skill-description">Système complet de design anti-IA avec 4 passes de validation, conformité légale, typographie soignée, et animations maîtrisées.</p>
             
             <div class="skill-features">
@@ -39,27 +39,52 @@
                         <li>Curtain.js (transitions)</li>
                         <li>Impeccable (30+ détecteurs)</li>
                         <li>Recent.design (veille tendance)</li>
+                        <li>Refero.design (recherche design)</li>
                     </ul>
                 </div>
+            </div>
+
+            <!-- Système de Réflexion des Besoins -->
+            <div class="reflexion-section">
+                <h3>Système de Réflexion des Besoins</h3>
+                <p>Ce système identifie et comble les lacunes du brief utilisateur en utilisant des règles d'inférence, des questions ciblées et des valeurs par défaut sectorielles.</p>
+                <ul>
+                    <li>Déclenchement automatique en Pass 1 si éléments critiques absents</li>
+                    <li>Inférences par secteur (ex: "brocante" → contexte Honfleur)</li>
+                    <li>Questions ciblées minimales (4 questions max)</li>
+                    <li>Valeurs par défaut sectorielles (palette Coolors, style Portfolio)</li>
+                </ul>
             </div>
         </section>
 
         <!-- Section Sites Web -->
         <section class="projects-section">
-            <h2 class="section-title">🌿 Sites Web de Test</h2>
-            <p class="projects-description">Voici mes réalisations avec le système de design anti-IA.</p>
+            <h2 class="section-title">Sites Web de Test</h2>
+            <p class="projects-description">Voici mes réalisations avec le système de design anti-IA. Chaque site est dans son propre dossier.</p>
             
             <div class="projects-grid">
                 
-                <!-- Projet 1: Brocante LAURENCE -->
+                <!-- Projet 1: Kebab La Fontaine -->
                 <article class="project-card">
                     <div class="project-image">
-                        <img src="https://picsum.photos/seed/laurence/800/600.jpg" alt="Brocante LAURENCE - site vitrine">
+                        <img src="https://picsum.photos/seed/kebab/800/600.jpg" alt="Kebab La Fontaine - site vitrine">
                     </div>
                     <div class="project-info">
-                        <h3 class="project-title">Brocante LAURENCE</h3>
-                        <p class="project-description">Site vitrine de brocante à Honfleur avec charte graphique "lumineux et artisanal". Design évitant les codes IA (pas de terracotta, pas de crème chaud, grille variée).</p>
-                        <a href="https://dulilo05092019-dot.github.io/BROCANTE-LAURENCE/" class="project-link" target="_blank">Voir site original</a>
+                        <h3 class="project-title">Kebab La Fontaine</h3>
+                        <p class="project-description">Site vitrine premium de restaurant kebab à Nantes. Design avec palette `#1A1612` (fond), `#E8A87C` (accent). Typographie Cormorant Garamond + DM Sans. Motion design avancé.</p>
+                        <a href="kebab-la-fontaine/" class="project-link">Voir le site →</a>
+                    </div>
+                </article>
+
+                <!-- Projet 2: ONO Club -->
+                <article class="project-card">
+                    <div class="project-image">
+                        <img src="https://picsum.photos/seed/ono/800/600.jpg" alt="ONO Club - site vitrine">
+                    </div>
+                    <div class="project-info">
+                        <h3 class="project-title">ONŌ Club</h3>
+                        <p class="project-description">Site vitrine premium de boîte de nuit à Nantes. Design avec palette `#0D0D1A` (fond), `#FF2D75` (accent neon pink). Typographie Syne + Outfit. Motion design avancé.</p>
+                        <a href="ono-club/" class="project-link">Voir le site →</a>
                     </div>
                 </article>
 
@@ -68,7 +93,8 @@
 
         <!-- Section Footer -->
         <footer class="site-footer">
-            <p>Portfolio créé avec le <strong>Web Design System</skill></p>
+            <p>Portfolio créé avec le <strong>Web Design System</strong></p>
+            <p>Dernière mise à jour : 28 novembre 2026</p>
         </footer>
 
     </main>
@@ -165,6 +191,29 @@
             position: absolute;
             left: 0;
             color: var(--primary);
+        }
+
+        .reflexion-section {
+            background: #F0F4F7;
+            padding: 1.5rem;
+            border-radius: 8px;
+            margin: 2rem 0;
+        }
+
+        .reflexion-section h3 {
+            color: var(--primary);
+            margin-bottom: 0.5rem;
+        }
+
+        .reflexion-section ul {
+            margin-top: 1rem;
+            padding-left: 1.5rem;
+        }
+
+        .reflexion-section li {
+            margin-bottom: 0.25rem;
+            color: var(--muted);
+            font-size: 0.9rem;
         }
 
         .projects-section {
