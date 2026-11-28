@@ -38,6 +38,14 @@ Un système complet et répété pour créer des sites web qui ne ressemblent pa
 
 ## 🌿 Sites Web de Test
 
+### Kebab La Fontaine - Nantes
+- **Type** : Site vitrine premium de restaurant kebab
+- **Adresse** : 48 Rue Maréchal Joffre, 44000 Nantes
+- **Fichier** : `kebab-la-fontaine.html`
+- **Description** : Design premium avec motion design avancé (Lenis, GSAP, ScrollTrigger, Particles.js, Curtain.js). Palette `#1A1612` (fond), `#E8A87C` (accent). Typographie Cormorant Garamond + DM Sans. Animations orchestrées, parallax, text reveal, custom cursor.
+- **Techniques démontrées** : Lenis smooth scroll, GSAP ScrollTrigger, Particles.js, Curtain.js, loading screen animé, parallax, text reveal, hover micro-interactions, custom cursor, prefers-reduced-motion respect.
+- **Ressources utilisées** : Unsplash (images), Google Fonts (typographie), Phosphor (icônes)
+
 ### Brocante LAURENCE
 - **Type** : Site vitrine de brocante à Honfleur
 - **URL** : [dulilo05092019-dot.github.io/BROCANTE-LAURENCE/](https://dulilo05092019-dot.github.io/BROCANTE-LAURENCE/)
