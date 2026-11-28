@@ -43,7 +43,7 @@ Les sites de test sont organisés dans des dossiers individuels pour faciliter l
 - **Dossier** : `kebab-la-fontaine/`
 - **Type** : Site vitrine de restaurant kebab - Young, Pop, Simple, Aesthetic
 - **Adresse** : 48 Rue Maréchal Joffre, 44000 Nantes
-- **Description** : Design "young, pop, simple, aesthetic" avec palette vibrante (`#FFFFFF` fond, `#FF6B6B` accent coral pink, `#4ECDC4` teal, `#FFE66D` yellow). Typographie Sora + Inter. Layout épuré, beaucoup d'espace blanc, animations subtiles.
+- **Description** : Design "young, pop, simple, aesthetic" avec palette harmonieuse (60-30-10 : blanc `#FFFFFF` dominant, gris clair `#F8F9FA` secondaire, orange `#FF8C42` accent). Typographie Sora + Inter. Layout épuré, beaucoup d'espace blanc, animations subtiles. Relation harmonique : complémentaire (orange ↔ teal) avec neutres dominants.
 - **Techniques démontrées** : Lenis smooth scroll, GSAP ScrollTrigger, fade-in animations, hover micro-interactions, prefers-reduced-motion respect, layout responsive.
 - **Ressources utilisées** : Unsplash (images), Google Fonts (typographie), Phosphor (icônes)
 
