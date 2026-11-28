@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ONŌ Club - Nantes | Temple of Groove</title>
+    <meta name="description" content="ONŌ Club - Temple of Groove en plein cœur de Nantes. House, Funk, Latin, Nu Disco, Deep & Melodic Techno. Jeudi à samedi, 23h-6h. 10 Pl. de la Bourse, Nantes.">
+    
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Lenis Smooth Scroll -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/lenis@1.2.3/dist/lenis.css">
+    
+    <!-- Phosphor Icons -->
+    <link rel="stylesheet" href="https://phosphoricons.com/">
+    
+    <!-- GSAP -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/TextPlugin.min.js"></script>
+    
+    <!-- Particles.js -->
+    <script src="https://cdn.jsdelivr.net/particles.js/2.0.0/particles.min.js"></script>
+    
+    <!-- Lenis -->
+    <script src="https://cdn.jsdelivr.net/npm/lenis@1.2.3/dist/lenis.min.js"></script>
+    
+    <!-- Styles -->
+    <link rel="stylesheet" href="ono-style.css">
+</head>
+<body>
+
+    <!-- Loading Screen -->
+    <div id="loading-screen">
+        <div class="loading-content">
+            <div class="loading-logo">ONŌ</div>
+            <div class="loading-bar">
+                <div class="loading-progress"></div>
+            </div>
+            <div class="loading-text">Entrée au Temple of Groove...</div>
+        </div>
+    </div>
+
+    <!-- Navigation -->
+    <nav class="main-nav">
+        <div class="nav-container">
+            <a href="#hero" class="nav-logo">
+                <span class="logo-symbol">ONŌ</span>
+            </a>
+            <ul class="nav-menu">
+                <li><a href="#hero" class="nav-link active" data-section="hero">Accueil</a></li>
+                <li><a href="#events" class="nav-link" data-section="events">Événements</a></li>
+                <li><a href="#about" class="nav-link" data-section="about">Le Club</a></li>
+                <li><a href="#reviews" class="nav-link" data-section="reviews">Avis</a></li>
+                <li><a href="#contact" class="nav-link" data-section="contact">Contact</a></li>
+            </ul>
+            <button class="nav-toggle" aria-label="Menu">
+                <span></span><span></span><span></span>
+            </button>
+        </div>
+    </nav>
+
+    <main class="page-content">
+        
+        <!-- HERO SECTION -->
+        <section class="hero-section" id="hero" aria-label="Accueil">
+            <div id="particles-js"></div>
+            <div class="hero-overlay"></div>
+            <div class="hero-inner">
+                <div class="hero-content">
+                    <div class="hero-eyebrow">
+                        <span class="eyebrow-line"></span>
+                        <span class="eyebrow-text">Temple of Groove</span>
+                    </div>
+                    <h1 class="hero-heading">
+                        <span class="hero-line-1">ONŌ</span>
+                        <span class="hero-line-2">Club</span>
+                    </h1>
+                    <p class="hero-subtitle">
+                        Un temple du groove en plein cœur de Nantes. House, Funk, Latin, Nu Disco, Deep & Melodic Techno.
+                    </p>
+                    <div class="hero-cta">
+                        <a href="#events" class="btn btn-primary">Voir les événements</a>
+                        <a href="#contact" class="btn btn-secondary">Nous contacter</a>
+                    </div>
+                    <div class="hero-info">
+                        <div class="info-item">
+                            <span class="info-icon">📍</span>
+                            <span class="info-text">10 Pl. de la Bourse, Nantes</span>
+                        </div>
+                        <div class="info-item">
+                            <span class="info-icon">🕐</span>
+                            <span class="info-text">Jeudi à samedi, 23h-6h</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="hero-image">
+                    <img src="https://picsum.photos/seed/ono-hero/1200/800.jpg" alt="ONŌ Club Nantes - Temple of Groove" loading="eager" fetchpriority="high" width="1200" height="800">
+                    <div class="hero-image-overlay"></div>
+                </div>
+            </div>
+            <div class="hero-scroll-indicator">
+                <span>Scroll</span>
+                <div class="scroll-arrow"></div>
+            </div>
+        </section>
+
+        <!-- EVENTS SECTION -->
+        <section class="events-section" id="events" aria-label="Événements">
+            <div class="section-header">
+                <h2 class="section-title">Événements</h2>
+                <p class="section-intro">Programmation musicale variée : House, Funk, Latin, Nu Disco, Deep & Melodic Techno.</p>
+            </div>
+            
+            <div class="events-grid">
+                <div class="event-card">
+                    <div class="event-image">
+                        <img src="https://picsum.photos/seed/ono-event-1/600/400.jpg" alt="Soirée Mamma Mia" loading="lazy" width="600" height="400">
+                    </div>
+                    <div class="event-body">
+                        <div class="event-date">31 Janvier 2026</div>
+                        <h3 class="event-title">Soirée Mamma Mia</h3>
+                        <p class="event-desc">Une soirée spéciale paillettes et musique disco. Ambiance festive garantie.</p>
+                        <a href="#" class="event-link">Réserver →</a>
+                    </div>
+                </div>
+                
+                <div class="event-card">
+                    <div class="event-image">
+                        <img src="https://picsum.photos/seed/ono-event-2/600/400.jpg" alt="Soirée brésilienne" loading="lazy" width="600" height="400">
+                    </div>
+                    <div class="event-body">
+                        <div class="event-date">10 Septembre 2026</div>
+                        <h3 class="event-title">Soirée Brésilienne</h3>
+                        <p class="event-desc">Baile Funk, Samba et cocktails tropicaux. Une nuit de fête avec ambiance brésilienne.</p>
+                        <a href="#" class="event-link">Réserver →</a>
+                    </div>
+                </div>
+                
+                <div class="event-card">
+                    <div class="event-image">
+                        <img src="https://picsum.photos/seed/ono-event-3/600/400.jpg" alt="La Purple Nantes Pride Edition" loading="lazy" width="600" height="400">
+                    </div>
+                    <div class="event-body">
+                        <div class="event-date">12 Juin 2026</div>
+                        <h3 class="event-title">La Purple Nantes : Pride Edition</h3>
+                        <p class="event-desc">Soirée Pride avec musique électro et ambiance festive. Célébration de la diversité.</p>
+                        <a href="#" class="event-link">Réserver →</a>
+                    </div>
+                </div>
+                
+                <div class="event-card">
+                    <div class="event-image">
+                        <img src="https://picsum.photos/seed/ono-event-4/600/400.jpg" alt="Maman & ses copines" loading="lazy" width="600" height="400">
+                    </div>
+                    <div class="event-body">
+                        <div class="event-date">19 Juin 2026</div>
+                        <h3 class="event-title">Maman & ses copines</h3>
+                        <p class="event-desc">Soirée 100% femmes. Ambiance conviviale et festive pour les mamans et leurs amies.</p>
+                        <a href="#" class="event-link">Réserver →</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ABOUT SECTION -->
+        <section class="about-section" id="about" aria-label="Le Club">
+            <div class="about-inner">
+                <div class="about-image">
+                    <img src="https://picsum.photos/seed/ono-about/800/600.jpg" alt="ONŌ Club Nantes - Temple of Groove" loading="lazy" width="800" height="600">
+                </div>
+                <div class="about-content">
+                    <h2 class="about-title">ONŌ Club : Un temple du groove</h2>
+                    <p class="about-desc">
+                        ONŌ Club se démarque par sa programmation en majeur partie House, Latin, Afro, Nu Disco, Deep & Melodic Techno. 
+                        Un temple du GROOVE au cœur de la ville, attendu par de nombreux Nantais. Les jeudis RETRŌ tout style confondu, 
+                        les vendredis NEŌ avec le son du moment et les nouvelles tendances, et les samedis ONŌ dans un esprit de fête fédérateur avant tout.
+                    </p>
+                    <p class="about-desc">
+                        L'univers cosy et festif est inspiré de la culture club japonaise. L'équipe est impliquée et professionnelle : 
+                        Juliette (directrice) assure l'organisation fluide, Kirian (serveur) met une super ambiance, 
+                        et Baptista (sécurité) fait son job avec calme et professionnalisme.
+                    </p>
+                    
+                    <div class="about-stats">
+                        <div class="stat-item">
+                            <div class="stat-number">23h-6h</div>
+                            <div class="stat-label">Horaires</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-number">10</div>
+                            <div class="stat-label">Place de la Bourse</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-number">3.3/5</div>
+                            <div class="stat-label">Note Google</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- REVIEWS SECTION -->
+        <section class="reviews-section" id="reviews" aria-label="Avis">
+            <div class="section-header">
+                <h2 class="section-title">Ce que disent nos clients</h2>
+                <p class="section-intro">Extraits d'avis Google.</p>
+            </div>
+            <div class="reviews-container">
+                <article class="review-card">
+                    <blockquote class="review-text">"Franchement, le Ono fait partie des rares clubs où tu sais que tu vas passer une bonne soirée sans mauvaise surprise. L'ambiance est cool, le public est varié et la programmation musicale est toujours bien choisie."</blockquote>
+                    <p class="review-author">— Google Avis, 2026</p>
+                </article>
+                <article class="review-card">
+                    <blockquote class="review-text">"Super soirée ! Ambiance au top, excellente musique et une équipe vraiment sympa. Mention spéciale à Kirian, serveur au top, très pro et super agréable. On s'est éclatés, je recommande à 100 % pour sortir à Nantes !"</blockquote>
+                    <p class="review-author">— Google Avis, 2026</p>
+                </article>
+                <article class="review-card">
+                    <blockquote class="review-text">"Gros + pour l'équipe : Juliette, la directrice, est hyper impliquée et ça se ressent dans l'organisation générale, tout est fluide et bien géré. Kirian en salle met une super ambiance et sait vraiment mettre les gens à l'aise."</blockquote>
+                    <p class="review-author">— Google Avis, 2026</p>
+                </article>
+                <article class="review-card">
+                    <blockquote class="review-text">"Un vrai spot incontournable. On s'amuse, on se sent en confiance, et on a juste envie de revenir le week-end suivant."</blockquote>
+                    <p class="review-author">— Google Avis, 2026</p>
+                </article>
+            </div>
+        </section>
+
+        <!-- CONTACT SECTION -->
+        <section class="contact-section" id="contact" aria-label="Contact">
+            <div class="section-header">
+                <h2 class="section-title">Contact</h2>
+                <p class="section-intro">10 Pl. de la Bourse, 44000 Nantes</p>
+            </div>
+            <div class="contact-wrapper">
+                <div class="contact-info">
+                    <h3>Adresse</h3>
+                    <p>10 Place de la Bourse</p>
+                    <p>44000 Nantes, France</p>
+                    
+                    <h3>Horaires</h3>
+                    <p>Jeudi à samedi</p>
+                    <p>23h - 6h</p>
+                    
+                    <h3>Téléphone</h3>
+                    <p>+33 2 59 16 30 98</p>
+                    
+                    <h3>Email</h3>
+                    <p>contact@ono-nantes.fr</p>
+                    
+                    <a href="https://www.google.com/maps/search/?api=1&query=10+Place+de+la+Bourse+44000+Nantes" class="btn-map" target="_blank">Voir sur Google Maps</a>
+                </div>
+                
+                <form class="contact-form">
+                    <div class="form-group">
+                        <label for="name">Votre nom</label>
+                        <input type="text" id="name" required placeholder="Votre prénom">
+                    </div>
+                    <div class="form-group">
+                        <label for="email">Votre email</label>
+                        <input type="email" id="email" required placeholder="votre@email.com">
+                    </div>
+                    <div class="form-group">
+                        <label for="message">Votre message</label>
+                        <textarea id="message" rows="3" placeholder="Dis-nous ce que vous cherchez..." required></textarea>
+                    </div>
+                    <button type="submit" class="btn-submit">Envoyer votre demande</button>
+                </form>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="site-footer">
+        <div class="footer-content">
+            <div class="footer-links">
+                <a href="#hero">Accueil</a>
+                <a href="#events">Événements</a>
+                <a href="#about">Le Club</a>
+                <a href="#reviews">Avis</a>
+                <a href="#contact">Contact</a>
+            </div>
+            <p class="footer-copyright">© ONŌ Club • 10 Pl. de la Bourse, 44000 Nantes • Tous droits réservés</p>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="ono-script.js"></script>
+</body>
+</html>

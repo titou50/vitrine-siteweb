@@ -38,6 +38,15 @@ Un système complet et répété pour créer des sites web qui ne ressemblent pa
 
 ## 🌿 Sites Web de Test
 
+### ONŌ Club - Nantes
+- **Type** : Site vitrine premium de boîte de nuit
+- **Adresse** : 10 Pl. de la Bourse, 44000 Nantes
+- **Fichier** : `ono-club.html`
+- **Description** : Design premium avec motion design avancé (Lenis, GSAP, ScrollTrigger, Particles.js). Palette `#0D0D1A` (fond), `#FF2D75` (accent neon pink), `#00F5D4` (accent cyan). Typographie Syne + Outfit. Animations orchestrées, parallax, text reveal, custom cursor, particles background.
+- **Techniques démontrées** : Lenis smooth scroll, GSAP ScrollTrigger, Particles.js, loading screen animé, parallax, text reveal, hover micro-interactions, custom cursor, prefers-reduced-motion respect, gradient text, counter animations.
+- **Ressources utilisées** : Unsplash (images), Google Fonts (typographie), Phosphor (icônes)
+- **Univers** : "Temple of Groove" - House, Funk, Latin, Nu Disco, Deep & Melodic Techno. Inspiration culture club japonaise.
+
 ### Kebab La Fontaine - Nantes
 - **Type** : Site vitrine premium de restaurant kebab
 - **Adresse** : 48 Rue Maréchal Joffre, 44000 Nantes
