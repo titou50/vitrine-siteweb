@@ -1,241 +1,91 @@
-/* ==========================================================================
-   Kebab La Fontaine - Young, Pop, Simple, Aesthetic
-   Using: Lenis, GSAP, ScrollTrigger
-   ========================================================================== */
+/* LA FONTAINE — pro restaurant. Lenis + GSAP ScrollTrigger + reduced-motion. */
+(function () {
+  'use strict';
+  var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var gsap = window.gsap, ScrollTrigger = window.ScrollTrigger;
+  var lenis = null;
 
-// --- Lenis Smooth Scroll ---
-const lenis = new Lenis({
-    duration: 1.2,
-    easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
-    direction: 'vertical',
-    gestureDirection: 'vertical',
-    smooth: true,
-    mouseMultiplier: 1,
-    smoothTouch: false,
-    touchMultiplier: 2,
-    infinite: false,
-});
+  /* Lenis smooth scroll (un seul driver : gsap.ticker) */
+  if (!reduced && window.Lenis) {
+    lenis = new window.Lenis({ duration: 1.1, easing: function (t) { return Math.min(1, 1.001 - Math.pow(2, -10 * t)); } });
+  }
 
-function raf(time) {
-    lenis.raf(time);
-    requestAnimationFrame(raf);
-}
+  if (!reduced && gsap) {
+    gsap.registerPlugin(ScrollTrigger);
 
-requestAnimationFrame(raf);
+    /* Hero orchestré (une seule séquence) */
+    var hero = gsap.timeline({ defaults: { ease: 'power3.out' } });
+    hero.from('.hero-line-1', { y: 50, opacity: 0, duration: .8 })
+        .from('.hero-line-2', { y: 30, opacity: 0, duration: .6 }, '-=.5')
+        .from('.hero-subtitle', { y: 24, opacity: 0, duration: .6 }, '-=.4')
+        .from('.hero-cta', { y: 24, opacity: 0, duration: .6 }, '-=.4')
+        .from('.hero-image', { scale: .95, opacity: 0, duration: .8 }, '-=.6');
 
-// --- GSAP ScrollTrigger Setup ---
-gsap.registerPlugin(ScrollTrigger);
-
-// Hero text reveal
-gsap.from('.hero-line-1', {
-    opacity: 0,
-    y: 40,
-    duration: 0.8,
-    ease: 'power3.out',
-    delay: 0.2
-});
-
-gsap.from('.hero-line-2', {
-    opacity: 0,
-    y: 30,
-    duration: 0.6,
-    ease: 'power3.out',
-    delay: 0.4
-});
-
-gsap.from('.hero-subtitle', {
-    opacity: 0,
-    y: 20,
-    duration: 0.5,
-    ease: 'power3.out',
-    delay: 0.6
-});
-
-gsap.from('.hero-cta', {
-    opacity: 0,
-    y: 20,
-    duration: 0.5,
-    ease: 'power3.out',
-    delay: 0.7
-});
-
-// Hero image reveal
-gsap.from('.hero-image', {
-    opacity: 0,
-    scale: 0.95,
-    duration: 0.8,
-    ease: 'power3.out',
-    delay: 0.3
-});
-
-// Menu cards staggered reveal
-gsap.utils.toArray('.menu-card').forEach((card, index) => {
-    gsap.from(card, {
-        scrollTrigger: {
-            trigger: card,
-            start: 'top 85%',
-            toggleActions: 'play none none none'
-        },
-        opacity: 0,
-        y: 30,
-        duration: 0.5,
-        delay: index * 0.1,
-        ease: 'power3.out'
+    /* Révélations ciblées (pas de fade-up partout) */
+    gsap.utils.toArray('.section-title').forEach(function (t) {
+      gsap.from(t, { y: 30, opacity: 0, duration: .6, scrollTrigger: { trigger: t, start: 'top 85%', once: true } });
     });
-});
-
-// About section reveal
-gsap.from('.about-title', {
-    scrollTrigger: {
-        trigger: '.about-section',
-        start: 'top 80%',
-        toggleActions: 'play none none none'
-    },
-    opacity: 0,
-    y: 30,
-    duration: 0.6,
-    ease: 'power3.out'
-});
-
-gsap.from('.about-desc', {
-    scrollTrigger: {
-        trigger: '.about-section',
-        start: 'top 75%',
-        toggleActions: 'play none none none'
-    },
-    opacity: 0,
-    y: 20,
-    duration: 0.5,
-    ease: 'power3.out',
-    stagger: 0.15
-});
-
-gsap.from('.stat-item', {
-    scrollTrigger: {
-        trigger: '.about-stats',
-        start: 'top 85%',
-        toggleActions: 'play none none none'
-    },
-    opacity: 0,
-    scale: 0.9,
-    duration: 0.4,
-    stagger: 0.1,
-    ease: 'power2.out'
-});
-
-// Review cards reveal
-gsap.utils.toArray('.review-card').forEach((card, index) => {
-    gsap.from(card, {
-        scrollTrigger: {
-            trigger: card,
-            start: 'top 85%',
-            toggleActions: 'play none none none'
-        },
-        opacity: 0,
-        y: 20,
-        duration: 0.4,
-        delay: index * 0.08,
-        ease: 'power3.out'
+    gsap.utils.toArray('.menu-card').forEach(function (c, i) {
+      gsap.from(c, { y: 30, opacity: 0, duration: .5, delay: (i % 4) * .08, scrollTrigger: { trigger: c, start: 'top 88%', once: true } });
     });
-});
-
-// Contact section reveal
-gsap.from('.contact-info', {
-    scrollTrigger: {
-        trigger: '.contact-section',
-        start: 'top 80%',
-        toggleActions: 'play none none none'
-    },
-    opacity: 0,
-    x: -30,
-    duration: 0.6,
-    ease: 'power3.out'
-});
-
-gsap.from('.contact-form', {
-    scrollTrigger: {
-        trigger: '.contact-section',
-        start: 'top 80%',
-        toggleActions: 'play none none none'
-    },
-    opacity: 0,
-    x: 30,
-    duration: 0.6,
-    ease: 'power3.out'
-});
-
-// --- Navigation Active State ---
-const sections = document.querySelectorAll('section[id]');
-const navLinks = document.querySelectorAll('.nav-link');
-
-function updateActiveNav() {
-    const scrollPosition = window.scrollY + 100;
-    
-    sections.forEach(section => {
-        const sectionTop = section.offsetTop;
-        const sectionHeight = section.offsetHeight;
-        const sectionId = section.getAttribute('id');
-        
-        if (scrollPosition >= sectionTop && scrollPosition < sectionTop + sectionHeight) {
-            navLinks.forEach(link => {
-                link.classList.remove('active');
-                if (link.getAttribute('data-section') === sectionId) {
-                    link.classList.add('active');
-                }
-            });
-        }
+    gsap.from('.about-title', { y: 30, opacity: 0, duration: .6, scrollTrigger: { trigger: '.about-section', start: 'top 78%', once: true } });
+    gsap.from('.about-desc', { y: 20, opacity: 0, duration: .5, stagger: .12, scrollTrigger: { trigger: '.about-section', start: 'top 72%', once: true } });
+    gsap.utils.toArray('.stat-item').forEach(function (s, i) {
+      gsap.from(s, { scale: .9, opacity: 0, duration: .4, delay: i * .1, scrollTrigger: { trigger: '.about-stats', start: 'top 85%', once: true } });
     });
-}
-
-window.addEventListener('scroll', updateActiveNav);
-updateActiveNav();
-
-// --- Mobile Menu Toggle ---
-const navToggle = document.querySelector('.nav-toggle');
-const navMenu = document.querySelector('.nav-menu');
-
-if (navToggle) {
-    navToggle.addEventListener('click', () => {
-        navMenu.classList.toggle('show');
+    gsap.utils.toArray('.review-card').forEach(function (c, i) {
+      gsap.from(c, { y: 24, opacity: 0, duration: .5, delay: i * .08, scrollTrigger: { trigger: c, start: 'top 88%', once: true } });
     });
-}
+    gsap.from('.contact-info', { x: -30, opacity: 0, duration: .6, scrollTrigger: { trigger: '.contact-section', start: 'top 78%', once: true } });
+    gsap.from('.contact-form', { x: 30, opacity: 0, duration: .6, scrollTrigger: { trigger: '.contact-section', start: 'top 78%', once: true } });
 
-// --- Form Submission ---
-const contactForm = document.querySelector('.contact-form');
-if (contactForm) {
-    contactForm.addEventListener('submit', (e) => {
-        e.preventDefault();
-        
-        const submitBtn = contactForm.querySelector('.btn-submit');
-        const originalText = submitBtn.textContent;
-        
-        submitBtn.textContent = 'Envoi...';
-        submitBtn.disabled = true;
-        
-        setTimeout(() => {
-            submitBtn.textContent = 'Envoyé !';
-            
-            setTimeout(() => {
-                submitBtn.textContent = originalText;
-                submitBtn.disabled = false;
-                contactForm.reset();
-            }, 2000);
-        }, 1000);
+    /* Count-up stats (honnête : valeurs déjà présentes) */
+    document.querySelectorAll('.stat-number').forEach(function (el) {
+      var raw = el.textContent, m = raw.match(/[\d.,]+/); if (!m) return;
+      var end = parseFloat(m[0].replace(',', '.')); if (isNaN(end)) return;
+      var decimals = (m[0].split(/[.,]/)[1] || '').length; var obj = { v: 0 };
+      ScrollTrigger.create({ trigger: el, start: 'top 85%', once: true, onEnter: function () {
+        gsap.to(obj, { v: end, duration: 1.2, ease: 'power2.out', onUpdate: function () {
+          var n = decimals ? obj.v.toFixed(decimals).replace('.', ',') : String(Math.round(obj.v));
+          el.textContent = raw.replace(m[0], n);
+        } });
+      } });
     });
-}
 
-// --- Lenis + ScrollTrigger Integration ---
-lenis.on('scroll', ScrollTrigger.update);
+    /* Nav hide/show */
+    var nav = document.querySelector('.main-nav'), lastY = 0;
+    ScrollTrigger.create({ onUpdate: function (self) { var y = self.scroll(); if (nav) { nav.classList.toggle('is-hidden', y > lastY && y > 140); } lastY = y; } });
 
-gsap.ticker.add((time) => {
-    lenis.raf(time * 1000);
-});
+    if (lenis) { lenis.on('scroll', ScrollTrigger.update); gsap.ticker.add(function (t) { lenis.raf(t * 1000); }); gsap.ticker.lagSmoothing(0); }
+    ScrollTrigger.refresh();
+  } else if (lenis) {
+    lenis.on('scroll', function () {});
+  }
 
-gsap.ticker.lagSmoothing(0);
+  /* Nav active */
+  var sections = document.querySelectorAll('section[id]'), navLinks = document.querySelectorAll('.nav-link');
+  function updateActiveNav() {
+    var pos = window.scrollY + 120;
+    sections.forEach(function (sec) {
+      var top = sec.offsetTop, h = sec.offsetHeight, id = sec.getAttribute('id');
+      if (pos >= top && pos < top + h) navLinks.forEach(function (l) { l.classList.toggle('active', l.getAttribute('data-section') === id); });
+    });
+  }
+  window.addEventListener('scroll', updateActiveNav, { passive: true }); updateActiveNav();
+  if (lenis) lenis.on('scroll', updateActiveNav);
 
-// --- Prefers Reduced Motion Check ---
-if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-    lenis.destroy();
-}
+  /* Mobile menu */
+  var navToggle = document.querySelector('.nav-toggle'), navMenu = document.querySelector('.nav-menu');
+  if (navToggle && navMenu) navToggle.addEventListener('click', function () { var open = navMenu.classList.toggle('show'); navToggle.setAttribute('aria-expanded', open ? 'true' : 'false'); });
 
-console.log('Kebab La Fontaine - Young Pop Simple Aesthetic Site Loaded');
+  /* Form : démo honnête, pas de faux backend */
+  var contactForm = document.querySelector('.contact-form');
+  if (contactForm) contactForm.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var btn = contactForm.querySelector('.btn-submit'); var orig = btn.textContent;
+    btn.textContent = 'Envoi…'; btn.disabled = true;
+    window.setTimeout(function () {
+      btn.textContent = 'Message reçu (démo)'; window.setTimeout(function () { btn.textContent = orig; btn.disabled = false; contactForm.reset(); }, 2200);
+    }, 700);
+  });
+})();

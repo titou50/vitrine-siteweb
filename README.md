@@ -44,11 +44,11 @@ Les sites de test sont organisés dans des dossiers individuels pour faciliter l
 
 ### Kebab La Fontaine - Nantes
 - **Dossier** : `kebab-la-fontaine/`
-- **Type** : Site vitrine de restaurant kebab - Young, Pop, Simple, Aesthetic
+- **Type** : Site vitrine de restaurant kebab - **professionnel**, éditorial minimal + motion (Cormorant Garamond + DM Sans, pas Sora+Inter, pas picsum)
 - **Adresse** : 48 Rue Maréchal Joffre, 44000 Nantes
-- **Description** : Design "young, pop, simple, aesthetic" avec harmonie de couleurs (60-30-10 : blanc `#FFFFFF` dominant, gris clair `#F8F9FA` secondaire, orange `#FF8C42` accent). Typographie Sora + Inter. Layout épuré, beaucoup d'espace blanc, animations subtiles.
-- **Techniques démontrées** : Lenis smooth scroll, GSAP ScrollTrigger, fade-in animations, hover micro-interactions, prefers-reduced-motion respect, layout responsive.
-- **Ressources utilisées** : Unsplash (images), Google Fonts (typographie), Phosphor (icônes)
+- **Description** : Site vitrine professionnel. Neutre `#FAFAF7`, encre `#16140F`, accent rouge profond `#B23A2A`, teal `#1F5C4D`. Typographie Cormorant Garamond + DM Sans. Layout éditorial minimal, contraste vérifié. Motion dial ~7.
+- **Techniques démontrées** : Lenis smooth scroll, GSAP ScrollTrigger (hero orchestré, révélations, count-up, nav hide, reduced-motion), micro-interactions ciblées, responsive, accessibilité, conformité légale.
+- **Ressources utilisées** : Google Fonts, Phosphor icons CDN, Lenis + GSAP CDN. Illustrations SVG propriétaires (aucun picsum, aucune Unsplash requise).
 
 ### ONŌ Club - Nantes
 - **Dossier** : `ono-club/`
@@ -82,6 +82,8 @@ Ce repo est déployé sur Vercel et accessible à l'adresse :
 - **Kebab La Fontaine** : https://vitrine-siteweb.vercel.app/kebab-la-fontaine
 - **ONŌ Club** : https://vitrine-siteweb.vercel.app/ono-club
 - **Coca-Cola** : https://vitrine-siteweb.vercel.app/coca-cola
+- **Coca-Cola Pulse** : https://vitrine-siteweb.vercel.app/coca-cola-pulse
+- **Coca-Cola Pop** : https://vitrine-siteweb.vercel.app/coca-cola-pop
 
 ## 📫 Contact
 

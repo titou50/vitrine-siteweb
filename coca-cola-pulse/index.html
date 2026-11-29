@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#F40009" />
+  <title>Coca-Cola Pulse - Le classic cybernetique</title>
+  <meta name="description" content="Coca-Cola Classic. Le classic intemporel qui ouvre les happy. Découvre la canette, savoure le goût, commande la tienne. Open Happiness." />
+
+  <!-- Typographie : mot-symbole script + sans-serif de corps + serif display -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,700;1,9..40,500&family=Cormorant+Garamond:wght@500;600;700&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="style.css" />
+
+  <!-- Three.js ES modules via importmap -->
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "https://unpkg.com/three@0.160.0/build/three.module.js",
+      "three/addons/": "https://unpkg.com/three@0.160.0/examples/jsm/"
+    }
+  }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Aller au contenu</a>
+
+  <!-- Barre de navigation -->
+  <header class="nav" id="nav">
+    <a class="nav__brand" href="#top" aria-label="Coca-Cola — accueil">
+      <span class="wordmark" aria-hidden="true">Coca-Cola</span>
+      <span class="sr-only">Coca-Cola</span>
+    </a>
+    <nav class="nav__links" aria-label="Navigation principale">
+      <a href="#univers">Univers</a>
+      <a href="#saveur">Saveur</a>
+      <a href="#fidelite">Fidélité</a>
+      <a href="#commander" class="nav__cta">Commander</a>
+    </nav>
+  </header>
+
+  <!-- Scène 3D persistante (canette) -->
+  <div class="stage" aria-hidden="true">
+    <canvas id="scene"></canvas>
+    <div class="stage__glow"></div>
+    <noscript><p class="nojs">Activez JavaScript pour la scène 3D.</p></noscript>
+  </div>
+
+  <main id="main">
+    <!-- SCÈNE 0 — HERO -->
+    <section class="scene scene--hero" id="top" data-scene="0" aria-label="Accueil">
+      <div class="scene__copy">
+        <p class="eyebrow reveal">Coca-Cola Classic · Depuis 1886</p>
+        <h1 class="hero__title reveal" id="heroTitle">
+          <span class="wordmark wordmark--xl" aria-hidden="true">Coca-Cola</span>
+          <span class="sr-only">Coca-Cola</span>
+        </h1>
+        <p class="hero__slogan reveal" data-kinetic>Le goût qui ouvre les <em>happy</em>.</p>
+        <p class="hero__sub reveal">Le classic intemporel. Un verre, une canette, un moment. Ouvre le moment, ouvre le bonheur.</p>
+        <div class="cta-row reveal">
+          <a href="#commander" class="btn btn--primary btn--magnetic" id="heroBuy">
+            <span>Commander ma canette</span>
+            <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </a>
+          <a href="#univers" class="btn btn--ghost">Découvrir</a>
+        </div>
+        <ul class="trust reveal" role="list">
+          <li>Livraison 24 h</li>
+          <li>Concours fidélité</li>
+          <li>Récupérable / Consigne</li>
+        </ul>
+      </div>
+      <div class="scroll-cue" aria-hidden="true"><span></span><small>Scroller</small></div>
+    </section>
+
+    <!-- SCÈNE 1 — UNIVERS -->
+    <section class="scene scene--alt" id="univers" data-scene="1" aria-label="Univers Coca-Cola">
+      <div class="scene__copy">
+        <p class="eyebrow reveal">L'univers</p>
+        <h2 class="reveal">Un classic. <span class="accent">Mille façons de l'ouvrir.</span></h2>
+        <p class="reveal">Glace, vitre, piscine, bière, petit-déjeuner, road-trip. Depuis 1886, Coca-Cola est la pause qui rend heureux. Une canette, un instant, un moment qui compte.</p>
+        <div class="stats reveal" role="list">
+          <div role="listitem"><strong data-count="1886">1886</strong><span>Fondation</span></div>
+          <div role="listitem"><strong data-count="220" data-suffix="+">0</strong><span>Pays</span></div>
+          <div role="listitem"><strong data-count="500" data-suffix="M+">0</strong><span>Canettes / jour</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SCÈNE 2 — SAVEUR -->
+    <section class="scene" id="saveur" data-scene="2" aria-label="Saveur">
+      <div class="scene__copy">
+        <p class="eyebrow reveal">La saveur</p>
+        <h2 class="reveal">Un goût <span class="accent">reconnu dans le monde entier.</span></h2>
+        <p class="reveal">Caramel, vanille, épices secrètes, caféine. Le parfum Coca-Cola est protégé, mémorisé, aimé. Une gorgée, et c'est reconnaissable à l'instant.</p>
+        <blockquote class="quote reveal">
+          <p>«&nbsp;Coca-Cola est probablement la plus célèbre boisson au monde&nbsp;»</p>
+          <cite>Marque n°1 de soda au monde</cite>
+        </blockquote>
+      </div>
+    </section>
+
+    <!-- SCÈNE 3 — COMMANDE / CTA -->
+    <section class="scene scene--buy" id="commander" data-scene="3" aria-label="Commander">
+      <div class="scene__copy buy">
+        <p class="eyebrow reveal">Ouvre le bonheur</p>
+        <h2 class="reveal" id="buyTitle">Ta canette <span class="accent">t'attend.</span></h2>
+        <p class="reveal">Coca-Cola Classic 33 cl. À la canette. À emporter. À savourer maintenant.</p>
+
+        <!-- Carte produit : appartient au DOM, pas uniquement à la 3D -->
+        <article class="product-card reveal" aria-label="Coca-Cola Classic 33 cl">
+          <div class="product-card__visual" aria-hidden="true"></div>
+          <div class="product-card__info">
+            <h3>Coca-Cola Classic</h3>
+            <p class="product-card__meta">33 cl · Canette aluminium · Consigne incluse</p>
+            <div class="product-card__row">
+              <span class="price"><small>à partir de</small> 1,50 €</span>
+              <div class="qty" aria-label="Quantité">
+                <button type="button" class="qty__btn" id="qtyMinus" aria-label="Diminuer la quantité">−</button>
+                <output class="qty__val" id="qtyVal" for="qtyMinus qtyPlus">1</output>
+                <button type="button" class="qty__btn" id="qtyPlus" aria-label="Augmenter la quantité">+</button>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <div class="cta-row reveal">
+          <button type="button" class="btn btn--primary btn--xl btn--magnetic" id="buyBtn">
+            <span id="buyLabel">Commander maintenant</span>
+            <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M6 6h15l-1.5 9h-12z M6 6L5 3H2M9 20a1 1 0 1 0 0-2 1 1 0 0 0 0 2zM18 20a1 1 0 1 0 0-2 1 1 0 0 0 0 2z" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+          <a href="#fidelite" class="btn btn--ghost">Voir la fidélité</a>
+        </div>
+        <p class="buy__note reveal" id="buyNote" role="status" aria-live="polite"></p>
+
+        <ul class="reassure reveal" role="list">
+          <li>Paiement sécurisé</li>
+          <li>Retour 14 jours</li>
+          <li>Support humain</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- SCÈNE 4 — FIDÉLITÉ -->
+    <section class="scene scene--alt" id="fidelite" data-scene="3" aria-label="Fidélité">
+      <div class="scene__copy">
+        <p class="eyebrow reveal">Programme fidélité</p>
+        <h2 class="reveal">Chaque canette <span class="accent">te rapproche.</span></h2>
+        <p class="reveal">1 canette = 1 point. Échange tes points contre des cadeaux, des offres, des moments Coca-Cola. L'application récompense chaque gorgée.</p>
+        <a href="#commander" class="btn btn--primary reveal">Commander & gagner des points</a>
+      </div>
+    </section>
+  </main>
+
+  <!-- CONFORMITÉ LÉGALE -->
+  <footer class="footer" aria-label="Informations légales">
+    <div class="footer__brand">
+      <span class="wordmark" aria-hidden="true">Coca-Cola</span>
+      <p>Open Happiness.</p>
+    </div>
+    <div class="footer__cols">
+      <div>
+        <h4>Boisson</h4>
+        <ul role="list">
+          <li><a href="#univers">Coca-Cola Classic</a></li>
+          <li><a href="#saveur">Ingrédients</a></li>
+          <li><a href="#commander">Où acheter</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Entreprise</h4>
+        <ul role="list">
+          <li><a href="#fidelite">Fidélité</a></li>
+          <li><a href="#main">Contact</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Consommation responsable</h4>
+        <ul role="list">
+          <li><a href="#main">Alcool & jeunesse</a></li>
+          <li><a href="#main">Sport & hydratation</a></li>
+          <li><a href="#main">Recyclage & consigne</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer__legal">
+      <p><strong>Responsable de publication :</strong> Coca-Cola (démonstration design — site non officiel).</p>
+      <nav aria-label="Mentions légales">
+        <a href="#main">CGU</a>
+        <a href="#main">Politique de confidentialité</a>
+        <a href="#main">Mentions légales</a>
+        <a href="#main">Gestion des cookies</a>
+        <a href="#main">Accessibilité</a>
+      </nav>
+      <p class="footer__copy">© 2026 Coca-Cola. Tous droits réservés. Site de démonstration, sans valeur commerciale.</p>
+    </div>
+  </footer>
+
+  <!-- Bandeau cookies -->
+  <div class="cookie" id="cookie" role="region" aria-label="Consentement cookies" hidden>
+    <p>Nous utilisons des cookies pour mesurer l'audience et personnaliser ton expérience. Tu peux accepter ou refuser.</p>
+    <div class="cookie__actions">
+      <button type="button" class="btn btn--ghost btn--sm" id="cookieRefuse">Refuser</button>
+      <button type="button" class="btn btn--primary btn--sm" id="cookieAccept">Accepter</button>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+  <script type="module" src="script.js"></script>
+</body>
+</html>

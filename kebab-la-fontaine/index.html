@@ -9,13 +9,13 @@
     <!-- Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;0,600&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,700;1,9..40,500&display=swap" rel="stylesheet">
     
     <!-- Lenis Smooth Scroll -->
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/lenis@1.2.3/dist/lenis.css">
     
     <!-- Phosphor Icons -->
-    <link rel="stylesheet" href="https://phosphoricons.com/">
+    <script src="https://cdn.jsdelivr.net/npm/@phosphor-icons/web@2.1.1"></script>
     
     <!-- GSAP -->
     <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
@@ -27,7 +27,7 @@
     <!-- Styles -->
     <link rel="stylesheet" href="style.css">
 </head>
-<body>
+<body>`n<a class="skip-link" href="#main">Aller au contenu</a>
 
     <!-- Navigation -->
     <nav class="main-nav">
@@ -35,20 +35,20 @@
             <a href="#hero" class="nav-logo">
                 <span class="logo-name">La Fontaine</span>
             </a>
-            <ul class="nav-menu">
+            <ul class="nav-menu" id="navMenu">
                 <li><a href="#hero" class="nav-link active" data-section="hero">Accueil</a></li>
                 <li><a href="#menu" class="nav-link" data-section="menu">Menu</a></li>
                 <li><a href="#about" class="nav-link" data-section="about">À propos</a></li>
                 <li><a href="#reviews" class="nav-link" data-section="reviews">Avis</a></li>
                 <li><a href="#contact" class="nav-link" data-section="contact">Contact</a></li>
             </ul>
-            <button class="nav-toggle" aria-label="Menu">
+            <button class="nav-toggle" id="navToggle" aria-label="Ouvrir le menu" aria-expanded="false">
                 <span></span><span></span><span></span>
             </button>
         </div>
     </nav>
 
-    <main class="page-content">
+    <main class="page-content" id="main">
         
         <!-- HERO SECTION -->
         <section class="hero-section" id="hero" aria-label="Accueil">
@@ -67,7 +67,7 @@
                     </div>
                 </div>
                 <div class="hero-image">
-                    <img src="https://picsum.photos/seed/kebab-fontaine/800/600.jpg" alt="Kebab La Fontaine Nantes" loading="eager" fetchpriority="high" width="800" height="600">
+                    <img src="assets/kebab-food.svg" alt="Kebab La Fontaine Nantes" loading="eager" fetchpriority="high" width="800" height="600">
                 </div>
             </div>
         </section>
@@ -82,7 +82,7 @@
             <div class="menu-grid">
                 <div class="menu-card">
                     <div class="menu-card-image">
-                        <img src="https://picsum.photos/seed/kebab-classic/400/300.jpg" alt="Kebab classique" loading="lazy" width="400" height="300">
+                        <img src="assets/kebab-food.svg" alt="Kebab classique" loading="lazy" width="400" height="300">
                     </div>
                     <div class="menu-card-body">
                         <h3 class="menu-card-title">Kebab Classique</h3>
@@ -93,7 +93,7 @@
                 
                 <div class="menu-card">
                     <div class="menu-card-image">
-                        <img src="https://picsum.photos/seed/kebab-tacos/400/300.jpg" alt="Tacos" loading="lazy" width="400" height="300">
+                        <img src="assets/kebab-food.svg" alt="Tacos" loading="lazy" width="400" height="300">
                     </div>
                     <div class="menu-card-body">
                         <h3 class="menu-card-title">Tacos</h3>
@@ -104,7 +104,7 @@
                 
                 <div class="menu-card">
                     <div class="menu-card-image">
-                        <img src="https://picsum.photos/seed/kebab-vege/400/300.jpg" alt="Sandwich végétarien" loading="lazy" width="400" height="300">
+                        <img src="assets/kebab-food.svg" alt="Sandwich végétarien" loading="lazy" width="400" height="300">
                     </div>
                     <div class="menu-card-body">
                         <h3 class="menu-card-title">Sandwich Végétarien</h3>
@@ -115,7 +115,7 @@
                 
                 <div class="menu-card">
                     <div class="menu-card-image">
-                        <img src="https://picsum.photos/seed/kebab-frites/400/300.jpg" alt="Frites maison" loading="lazy" width="400" height="300">
+                        <img src="assets/kebab-food.svg" alt="Frites maison" loading="lazy" width="400" height="300">
                     </div>
                     <div class="menu-card-body">
                         <h3 class="menu-card-title">Frites Maison</h3>
@@ -134,7 +134,7 @@
         <section class="about-section" id="about" aria-label="À propos">
             <div class="about-inner">
                 <div class="about-image">
-                    <img src="https://picsum.photos/seed/kebab-about/600/400.jpg" alt="La Fontaine Nantes - intérieur" loading="lazy" width="600" height="400">
+                    <img src="assets/kebab-food.svg" alt="La Fontaine Nantes - intérieur" loading="lazy" width="600" height="400">
                 </div>
                 <div class="about-content">
                     <h2 class="about-title">La Fontaine, un kebab comme à la maison</h2>
@@ -241,6 +241,10 @@
                 <a href="#contact">Contact</a>
             </div>
             <p class="footer-copyright">© La Fontaine • 48 Rue Maréchal Joffre, 44000 Nantes • Tous droits réservés</p>
+            <nav class="footer-legal" aria-label="Mentions légales">
+                <a href="#contact">CGU</a><a href="#contact">Politique de confidentialité</a><a href="#contact">Mentions légales</a><a href="#contact">Gestion des cookies</a><a href="#contact">Accessibilité</a>
+            </nav>
+            <p class="footer-copyright">Site de démonstration design · Conformité légale à vérifier avant production · Illustrations propriétaires</p>
         </div>
     </footer>
 
