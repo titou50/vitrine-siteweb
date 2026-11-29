@@ -3,243 +3,237 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Design Skill - Web Design System</title>
-    <meta name="description" content="Portfolio de design web anti-IA avec 4 passes de validation, conformité légale, typographie soignée, et animations maîtrisées.">
-    
-    <!-- Fonts -->
+    <title>Design Skill — Web Design System Anti-IA</title>
+    <meta name="description" content="Portfolio design web anti-IA. Style : typographie cinétique. 4 passes de validation, conformité légale, motion design, 3D. Skill + sites démonstratifs.">
+    <meta name="theme-color" content="#0A0A0A">
+
+    <!-- Fonts : display Archivo Black + Archivo + body DM Sans (pas Inter/Sora génériques) -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700;800&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
-    
-    <!-- Lenis Smooth Scroll -->
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/lenis@1.2.3/dist/lenis.css">
-    
-    <!-- GSAP -->
+    <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Archivo+Black&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&display=swap" rel="stylesheet">
+
+    <!-- Phosphor icons (ressource intégrée) -->
+    <script src="https://cdn.jsdelivr.net/npm/@phosphor-icons/web@2.1.1"></script>
+
+    <!-- GSAP + ScrollTrigger -->
     <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
-    
-    <!-- Lenis -->
+    <!-- Lenis smooth scroll -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/lenis@1.2.3/dist/lenis.css">
     <script src="https://cdn.jsdelivr.net/npm/lenis@1.2.3/dist/lenis.min.js"></script>
-    
-    <!-- Styles -->
+
     <link rel="stylesheet" href="style.css">
 </head>
-<body>
+<body class="kinetic-page">
+
+    <a class="skip-link" href="#main">Aller au contenu</a>
 
     <!-- Navigation -->
-    <nav class="main-nav">
-        <div class="nav-container">
-            <a href="#hero" class="nav-logo">
-                <span class="logo-name">Design Skill</span>
-            </a>
-            <ul class="nav-menu">
-                <li><a href="#hero" class="nav-link active" data-section="hero">Accueil</a></li>
-                <li><a href="#skill" class="nav-link" data-section="skill">Le Skill</a></li>
-                <li><a href="#projects" class="nav-link" data-section="projects">Projets</a></li>
-                <li><a href="#contact" class="nav-link" data-section="contact">Contact</a></li>
-            </ul>
-            <button class="nav-toggle" aria-label="Menu">
-                <span></span><span></span><span></span>
-            </button>
-        </div>
+    <nav class="main-nav" id="nav" aria-label="Navigation principale">
+        <a href="#hero" class="nav-logo" aria-label="Design Skill - accueil">
+            <span class="kw" data-split>Design Skill</span>
+        </a>
+        <ul class="nav-menu" id="navMenu">
+            <li><a href="#hero" class="nav-link active" data-section="hero">Accueil</a></li>
+            <li><a href="#skill" class="nav-link" data-section="skill">Le Skill</a></li>
+            <li><a href="#projects" class="nav-link" data-section="projects">Projets</a></li>
+            <li><a href="#contact" class="nav-link" data-section="contact">Contact</a></li>
+        </ul>
+        <button class="nav-toggle" id="navToggle" aria-label="Ouvrir le menu" aria-expanded="false">
+            <i class="ph ph-list" aria-hidden="true"></i>
+        </button>
     </nav>
 
-    <main class="page-content">
-        
-        <!-- HERO SECTION -->
+    <!-- Marquee kinetic -->
+    <div class="marquee" aria-hidden="true">
+        <div class="marquee__track" id="marqueeTrack">
+            <span>ANTI-IA&nbsp;✦&nbsp;4&nbsp;PASSES&nbsp;✦&nbsp;CONFORMITÉ&nbsp;LÉGALE&nbsp;✦&nbsp;MOTION&nbsp;DESIGN&nbsp;✦&nbsp;3D&nbsp;WEBGL&nbsp;✦&nbsp;TYPOGRAPHIE&nbsp;CINÉTIQUE&nbsp;✦&nbsp;ACCESSIBILITÉ&nbsp;✦&nbsp;</span>
+            <span>ANTI-IA&nbsp;✦&nbsp;4&nbsp;PASSES&nbsp;✦&nbsp;CONFORMITÉ&nbsp;LÉGALE&nbsp;✦&nbsp;MOTION&nbsp;DESIGN&nbsp;✦&nbsp;3D&nbsp;WEBGL&nbsp;✦&nbsp;TYPOGRAPHIE&nbsp;CINÉTIQUE&nbsp;✦&nbsp;ACCESSIBILITÉ&nbsp;✦&nbsp;</span>
+        </div>
+    </div>
+
+    <main class="page-content" id="main">
+
+        <!-- HERO -->
         <section class="hero-section" id="hero" aria-label="Accueil">
             <div class="hero-inner">
-                <div class="hero-content">
-                    <h1 class="hero-heading">
-                        <span class="hero-line-1">Design Skill</span>
-                        <span class="hero-line-2">Web Design System</span>
-                    </h1>
-                    <p class="hero-subtitle">
-                        Un système complet de design anti-IA avec 4 passes de validation, conformité légale, typographie soignée, et animations maîtrisées.
-                    </p>
-                    <div class="hero-cta">
-                        <a href="#skill" class="btn btn-primary">Découvrir le skill</a>
-                        <a href="#projects" class="btn btn-secondary">Voir les projets</a>
-                    </div>
-                </div>
-                <div class="hero-image">
-                    <img src="https://picsum.photos/seed/design-skill/800/600.jpg" alt="Design Skill - Web Design System" loading="eager" fetchpriority="high" width="800" height="600">
+                <p class="eyebrow" data-anim>Style créatif n°20 · Typographie cinétique</p>
+                <h1 class="hero-heading">
+                    <span class="kinetic kw" data-split>DESIGN</span>
+                    <span class="kinetic kw kinetic--outline" data-split>SKILL</span>
+                </h1>
+                <p class="hero-subtitle" data-anim>
+                    Un système complet de design <strong>anti-IA</strong>. Typographie cinétique, motion design, scènes 3D, conformité légale intégrée. Chaque site dans son propre dossier.
+                </p>
+                <div class="hero-cta" data-anim>
+                    <a href="#skill" class="btn btn-primary"><span>Découvrir le skill</span> <i class="ph ph-arrow-down-right" aria-hidden="true"></i></a>
+                    <a href="#projects" class="btn btn-secondary"><span>Voir les projets</span> <i class="ph ph-arrow-right" aria-hidden="true"></i></a>
                 </div>
             </div>
+            <a href="#skill" class="scroll-cue" aria-label="Faire défiler">
+                <span class="scroll-cue__label">Scroller</span>
+                <i class="ph ph-arrow-down" aria-hidden="true"></i>
+            </a>
         </section>
 
-        <!-- SKILL SECTION -->
+        <!-- SKILL -->
         <section class="skill-section" id="skill" aria-label="Le Skill">
             <div class="section-header">
-                <h2 class="section-title">Mon Skill Design</h2>
-                <p class="section-intro">Système complet de design anti-IA avec 4 passes de validation, conformité légale, typographie soignée, et animations maîtrisées.</p>
+                <p class="eyebrow" data-anim>01</p>
+                <h2 class="kinetic section-title kw" data-split>MON SKILL DESIGN</h2>
+                <p class="section-intro" data-anim>Système anti-IA répétable. 4 passes de validation, conformité légale, typographie soignée, motion + 3D. Jamais les defaults IA.</p>
             </div>
-            
-            <div class="skill-features">
-                <div class="feature-item">
-                    <h3>4 Passes de Qualité</h3>
-                    <ul>
-                        <li>Pass 1 : Brainstorming système de tokens</li>
-                        <li>Pass 2 : Guidelines Vercel + ressources</li>
-                        <li>Pass 3 : Conformité technique</li>
-                        <li>Pass 4 : Conformité légale</li>
-                    </ul>
-                </div>
-                <div class="feature-item">
-                    <h3>Ressources Intégrées</h3>
-                    <ul>
-                        <li>Lenis (scroll smooth)</li>
-                        <li>Curtain.js (transitions)</li>
-                        <li>Impeccable (30+ détecteurs)</li>
-                        <li>Recent.design (veille tendance)</li>
-                        <li>Refero.design (recherche design)</li>
-                        <li>UIverse (micro-composants)</li>
-                        <li>ForgeUI (composants shadcn/ui)</li>
-                        <li>Uilora (composants premium)</li>
-                    </ul>
+
+            <!-- 4 passes : grandes listes numérotées, pas de cartes uniformes -->
+            <ol class="passes" aria-label="Les 4 passes">
+                <li class="pass" data-anim>
+                    <span class="pass__num">01</span>
+                    <div><h3>Brainstorming système de tokens</h3><p>Couleurs nommées, type scale, layout, principes. Vérification tendances recent.design. Motion dial + niveau 3D.</p></div>
+                </li>
+                <li class="pass" data-anim>
+                    <span class="pass__num">02</span>
+                    <div><h3>Guidelines + ressources</h3><p>Vercel Web Interface Guidelines. Composants, polices, assets. Anti-patterns absents.</p></div>
+                </li>
+                <li class="pass" data-anim>
+                    <span class="pass__num">03</span>
+                    <div><h3>Conformité technique</h3><p>Accessibilité, performance, clavier, dark mode, i18n, hydration, prefers-reduced-motion. Impeccable 30+.</p></div>
+                </li>
+                <li class="pass" data-anim>
+                    <span class="pass__num">04</span>
+                    <div><h3>Conformité légale</h3><p>CGU, RGPD, mentions légales, cookies, mineurs, responsabilité. Sans = refus déploiement.</p></div>
+                </li>
+            </ol>
+
+            <!-- Ressources intégrées (liste réelle du skill) -->
+            <div class="resources" aria-label="Ressources intégrées">
+                <h3 class="resources__title kw" data-split>RESSOURCES</h3>
+                <div class="chip-grid" id="chipGrid">
+                    <!-- chips injectées + statiques -->
+                    <span class="chip" data-anim><i class="ph ph-wind" aria-hidden="true"></i>Lenis</span>
+                    <span class="chip" data-anim><i class="ph ph-sparkle" aria-hidden="true"></i>GSAP ScrollTrigger</span>
+                    <span class="chip" data-anim><i class="ph ph-wave-sine" aria-hidden="true"></i>Curtain.js</span>
+                    <span class="chip" data-anim><i class="ph ph-atom" aria-hidden="true"></i>Three.js</span>
+                    <span class="chip" data-anim><i class="ph ph-cube" aria-hidden="true"></i>model-viewer 3D</span>
+                    <span class="chip" data-anim><i class="ph ph-camera" aria-hidden="true"></i>React Three Fiber</span>
+                    <span class="chip" data-anim><i class="ph ph-magic-wand" aria-hidden="true"></i>Theatre.js</span>
+                    <span class="chip" data-anim><i class="ph ph-film-strip" aria-hidden="true"></i>Motion</span>
+                    <span class="chip" data-anim><i class="ph ph-cursor" aria-hidden="true"></i>UIverse</span>
+                    <span class="chip" data-anim><i class="ph ph-squares-four" aria-hidden="true"></i>ForgeUI</span>
+                    <span class="chip" data-anim><i class="ph ph-stack" aria-hidden="true"></i>Uilora</span>
+                    <span class="chip" data-anim><i class="ph ph-layout" aria-hidden="true"></i>GetLayers</span>
+                    <span class="chip" data-anim><i class="ph ph-icons" aria-hidden="true"></i>Phosphor</span>
+                    <span class="chip" data-anim><i class="ph ph-text-aa" aria-hidden="true"></i>Fontshare</span>
+                    <span class="chip" data-anim><i class="ph ph-image" aria-hidden="true"></i>Unsplash</span>
+                    <span class="chip" data-anim><i class="ph ph-checks" aria-hidden="true"></i>Impeccable</span>
+                    <span class="chip" data-anim><i class="ph ph-lightbulb" aria-hidden="true"></i>recent.design</span>
+                    <span class="chip" data-anim><i class="ph ph-books" aria-hidden="true"></i>Refero.design</span>
+                    <span class="chip" data-anim><i class="ph ph-particle" aria-hidden="true"></i>Particles</span>
+                    <span class="chip" data-anim><i class="ph ph-shooting-star" aria-hidden="true"></i>Shader Dev</span>
+                    <span class="chip" data-anim><i class="ph ph-cube-transparent" aria-hidden="true"></i>CSS 3D</span>
                 </div>
             </div>
 
-            <!-- Système de Réflexion des Besoins -->
-            <div class="reflexion-section">
-                <h3>Système de Réflexion des Besoins</h3>
-                <p>Ce système identifie et comble les lacunes du brief utilisateur en utilisant des règles d'inférence, des questions ciblées et des valeurs par défaut sectorielles.</p>
-                <ul>
-                    <li>Déclenchement automatique en Pass 1 si éléments critiques absents</li>
-                    <li>Inférences par secteur (ex: "brocante" → contexte Honfleur)</li>
-                    <li>Questions ciblées minimales (4 questions max)</li>
-                    <li>Valeurs par défaut sectorielles (palette Coolors, style Portfolio)</li>
-                </ul>
+            <!-- Styles : 22 sous-skills -->
+            <div class="resources" aria-label="22 styles">
+                <h3 class="resources__title kw" data-split>20 STYLES</h3>
+                <div class="chip-grid">
+                    <span class="chip chip--flat" data-anim>Minimalisme</span>
+                    <span class="chip chip--flat" data-anim>Éditorial / Magazine</span>
+                    <span class="chip chip--flat" data-anim>Line Art</span>
+                    <span class="chip chip--flat" data-anim>Swiss Design</span>
+                    <span class="chip chip--flat" data-anim>Glassmorphism</span>
+                    <span class="chip chip--flat" data-anim>Dark Néon</span>
+                    <span class="chip chip--flat" data-anim>Aurora UI</span>
+                    <span class="chip chip--flat" data-anim>Spatial UI</span>
+                    <span class="chip chip--flat" data-anim>Cyberpunk / Sci-Fi</span>
+                    <span class="chip chip--flat" data-anim>Bento Grid</span>
+                    <span class="chip chip--flat" data-anim>Flat Design</span>
+                    <span class="chip chip--flat" data-anim>Material Design</span>
+                    <span class="chip chip--flat" data-anim>3D Isométrique</span>
+                    <span class="chip chip--flat" data-anim>Neumorphism</span>
+                    <span class="chip chip--flat" data-anim>Claymorphism</span>
+                    <span class="chip chip--flat" data-anim>Skeuomorphisme</span>
+                    <span class="chip chip--flat" data-anim>Organic / Biomorphic</span>
+                    <span class="chip chip--flat" data-anim>Neubrutalism</span>
+                    <span class="chip chip--flat" data-anim>Rétro / Pixel / Y2K</span>
+                    <span class="chip chip--flat" data-anim><strong>Typographie cinétique</strong></span>
+                </div>
+            </div>
+
+            <!-- Système de réflexion -->
+            <div class="reflexion" data-anim>
+                <i class="ph ph-brain" aria-hidden="true"></i>
+                <div>
+                    <h3>Système de Réflexion des Besoins</h3>
+                    <p>Détecte les trous du brief en Pass 1, applique des règles d'inférence sectorielles, pose au plus 4 questions ciblées, valeurs par défaut. Veille d'information (Pré-Pass 0). Sans jamais inventer.</p>
+                </div>
             </div>
         </section>
 
-        <!-- Section Projets -->
+        <!-- PROJETS -->
         <section class="projects-section" id="projects" aria-label="Projets">
             <div class="section-header">
-                <h2 class="section-title">Sites Web de Test</h2>
-                <p class="projects-description">Voici mes réalisations avec le système de design anti-IA. Chaque site est dans son propre dossier.</p>
+                <p class="eyebrow" data-anim>02</p>
+                <h2 class="kinetic section-title kw" data-split>SITES WEB DE TEST</h2>
+                <p class="section-intro" data-anim>Réalisations avec le système anti-IA. Un dossier par site. Passe ta souris.</p>
             </div>
-            
-            <div class="projects-grid">
-                
-                <!-- Projet 1: Kebab La Fontaine -->
-                <article class="project-card">
-                    <div class="project-image">
-                        <img src="https://picsum.photos/seed/kebab/800/600.jpg" alt="Kebab La Fontaine - site vitrine">
-                    </div>
-                    <div class="project-info">
-                        <h3 class="project-title">Kebab La Fontaine</h3>
-                        <p class="project-description">Design "young, pop, simple, aesthetic" avec harmonie de couleurs (60-30-10 : blanc dominant, orange accent). Typographie Sora + Inter. Animations GSAP, Lenis smooth scroll.</p>
-                        <a href="kebab-la-fontaine/" class="project-link">Voir le site →</a>
-                    </div>
+
+            <div class="projects-list">
+
+                <!-- Kebab -->
+                <article class="project-card" data-anim>
+                    <a href="kebab-la-fontaine/" class="project-link-wrap" aria-label="Kebab La Fontaine - voir le site">
+                        <div class="project-image"><img src="assets/thumbs/kebab.svg" alt="Kebab La Fontaine" width="800" height="600" loading="lazy"></div>
+                        <div class="project-info">
+                            <span class="project-tag">Restaurant · Nantes</span>
+                            <h3 class="project-title kw" data-split>KEBAB LA FONTAINE</h3>
+                            <p class="project-description">"Young, pop, simple, aesthetic". 60-30-10 (blanc, orange `#FF8C42`, teal `#4ECDC4`). Sora + Inter. GSAP, Lenis, micro-interactions. 48 Rue Maréchal Joffre, Nantes.</p>
+                            <span class="project-link">Voir le site <i class="ph ph-arrow-right" aria-hidden="true"></i></span>
+                        </div>
+                    </a>
                 </article>
 
-                <!-- Projet 2: ONO Club -->
-                <article class="project-card">
-                    <div class="project-image">
-                        <img src="https://picsum.photos/seed/ono/800/600.jpg" alt="ONO Club - site vitrine">
-                    </div>
-                    <div class="project-info">
-                        <h3 class="project-title">ONŌ Club</h3>
-                        <p class="project-description">Design premium boîte de nuit "La boîte nuit" avec aesthetic sombre, typographie Bodoni Moda + Syne + Space Mono. Motion design.</p>
-                        <a href="ono-club/" class="project-link">Voir le site →</a>
-                    </div>
+                <!-- ONO -->
+                <article class="project-card" data-anim>
+                    <a href="ono-club/" class="project-link-wrap" aria-label="ONŌ Club - voir le site">
+                        <div class="project-image"><img src="assets/thumbs/ono.svg" alt="ONŌ Club" width="800" height="600" loading="lazy"></div>
+                        <div class="project-info">
+                            <span class="project-tag">Boîte de nuit · Nantes</span>
+                            <h3 class="project-title kw" data-split>ONŌ CLUB</h3>
+                            <p class="project-description">Premium "la boîte nuit". Sombre, Bodoni Moda + Syne + Space Mono. Lenis, GSAP, Particles, loading animé, parallax, custom cursor, compteurs. 10 Pl. de la Bourse, Nantes.</p>
+                            <span class="project-link">Voir le site <i class="ph ph-arrow-right" aria-hidden="true"></i></span>
+                        </div>
+                    </a>
+                </article>
+
+                <!-- Coca-Cola -->
+                <article class="project-card" data-anim>
+                    <a href="coca-cola/" class="project-link-wrap" aria-label="Coca-Cola - voir le site">
+                        <div class="project-image"><img src="coca-cola/thumb.svg" alt="Coca-Cola" width="800" height="600" loading="lazy"></div>
+                        <div class="project-info">
+                            <span class="project-tag">Marque · 3D WebGL</span>
+                            <h3 class="project-title kw" data-split>COCA-COLA</h3>
+                            <p class="project-description">Landing commerciale immersive. Scène WebGL 3D procédurale (Three.js, canette sans asset, chrome, bloom, particules) + motion cinématographique. Niveau 3D 3 / motion dial 9. CTA d'achat, conformité légale. Démo non officielle.</p>
+                            <span class="project-link">Voir le site <i class="ph ph-arrow-right" aria-hidden="true"></i></span>
+                        </div>
+                    </a>
                 </article>
 
             </div>
         </section>
 
-        <!-- Section Footer -->
-        <footer class="site-footer" id="contact">
-            <p>Portfolio créé avec le <strong>Web Design System</strong></p>
-            <p>Dernière mise à jour : 28 novembre 2026</p>
+        <!-- FOOTER -->
+        <footer class="site-footer" id="contact" aria-label="Contact et mentions">
+            <h2 class="kinetic kw" data-split>CONTACT</h2>
+            <p class="footer-line">Portfolio créé avec le <strong>Web Design System</strong> anti-IA.</p>
+            <p class="footer-line">Site de démonstration. Style : Typographie cinétique (variation sombre).</p>
+            <nav class="footer-legal" aria-label="Mentions légales">
+                <a href="#main">CGU</a><a href="#main">Confidentialité</a><a href="#main">Mentions légales</a><a href="#main">Cookies</a><a href="#main">Accessibilité</a>
+            </nav>
+            <p class="footer-line muted">Dernière mise à jour : 29 novembre 2026</p>
         </footer>
-
     </main>
 
-    <script src="https://cdn.jsdelivr.net/npm/lenis@1.2.3/dist/lenis.min.js"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
-    <script>
-        // Lenis Smooth Scroll
-        const lenis = new Lenis({
-            duration: 1.2,
-            easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
-            smooth: true,
-        });
-        function raf(time) { lenis.raf(time); requestAnimationFrame(raf); }
-        requestAnimationFrame(raf);
-
-        // GSAP ScrollTrigger
-        gsap.registerPlugin(ScrollTrigger);
-
-        // Hero text reveal
-        gsap.from('.hero-line-1', { opacity: 0, y: 40, duration: 0.8, ease: 'power3.out', delay: 0.2 });
-        gsap.from('.hero-line-2', { opacity: 0, y: 30, duration: 0.6, ease: 'power3.out', delay: 0.4 });
-        gsap.from('.hero-subtitle', { opacity: 0, y: 20, duration: 0.5, ease: 'power3.out', delay: 0.6 });
-        gsap.from('.hero-cta', { opacity: 0, y: 20, duration: 0.5, ease: 'power3.out', delay: 0.7 });
-        gsap.from('.hero-image', { opacity: 0, scale: 0.95, duration: 0.8, ease: 'power3.out', delay: 0.3 });
-
-        // Section reveals
-        gsap.utils.toArray('.section-title').forEach(title => {
-            gsap.from(title, {
-                scrollTrigger: { trigger: title, start: 'top 85%', toggleActions: 'play none none none' },
-                opacity: 0, y: 30, duration: 0.6, ease: 'power3.out'
-            });
-        });
-
-        // Feature cards reveal
-        gsap.utils.toArray('.feature-item').forEach((card, index) => {
-            gsap.from(card, {
-                scrollTrigger: { trigger: card, start: 'top 85%', toggleActions: 'play none none none' },
-                opacity: 0, y: 20, duration: 0.5, delay: index * 0.1, ease: 'power3.out'
-            });
-        });
-
-        // Project cards reveal
-        gsap.utils.toArray('.project-card').forEach((card, index) => {
-            gsap.from(card, {
-                scrollTrigger: { trigger: card, start: 'top 85%', toggleActions: 'play none none none' },
-                opacity: 0, y: 30, duration: 0.5, delay: index * 0.1, ease: 'power3.out'
-            });
-        });
-
-        // Navigation active state
-        const sections = document.querySelectorAll('section[id]');
-        const navLinks = document.querySelectorAll('.nav-link');
-        function updateActiveNav() {
-            const scrollPosition = window.scrollY + 100;
-            sections.forEach(section => {
-                const sectionTop = section.offsetTop;
-                const sectionHeight = section.offsetHeight;
-                const sectionId = section.getAttribute('id');
-                if (scrollPosition >= sectionTop && scrollPosition < sectionTop + sectionHeight) {
-                    navLinks.forEach(link => {
-                        link.classList.remove('active');
-                        if (link.getAttribute('data-section') === sectionId) link.classList.add('active');
-                    });
-                }
-            });
-        }
-        window.addEventListener('scroll', updateActiveNav);
-        updateActiveNav();
-
-        // Mobile menu
-        const navToggle = document.querySelector('.nav-toggle');
-        const navMenu = document.querySelector('.nav-menu');
-        if (navToggle) {
-            navToggle.addEventListener('click', () => navMenu.classList.toggle('show'));
-        }
-
-        // Lenis + ScrollTrigger
-        lenis.on('scroll', ScrollTrigger.update);
-        gsap.ticker.add((time) => lenis.raf(time * 1000));
-        gsap.ticker.lagSmoothing(0);
-
-        // Prefers reduced motion
-        if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-            lenis.destroy();
-        }
-    </script>
+    <script src="vitrine.js"></script>
 </body>
 </html>

@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" role="img" aria-label="Coca-Cola - site vitrine 3D">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#F40009"/><stop offset="1" stop-color="#8A0006"/>
+    </linearGradient>
+    <linearGradient id="metal" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#9AA3A9"/><stop offset=".35" stop-color="#E3E8EB"/>
+      <stop offset=".65" stop-color="#C4CBCF"/><stop offset="1" stop-color="#8A9399"/>
+    </linearGradient>
+    <radialGradient id="glow" cx=".5" cy=".5" r=".5">
+      <stop offset="0" stop-color="#ffffff" stop-opacity=".35"/><stop offset="1" stop-color="#ffffff" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="800" height="600" fill="url(#bg)"/>
+  <circle cx="400" cy="300" r="230" fill="url(#glow)"/>
+  <!-- canette -->
+  <g transform="translate(400 300) rotate(-4)">
+    <!-- corps -->
+    <rect x="-105" y="-180" width="210" height="360" rx="14" fill="url(#metal)"/>
+    <!-- étiquette rouge -->
+    <rect x="-100" y="-150" width="200" height="300" fill="#F40009"/>
+    <path d="M-100 -118 q25 12 50 0 t50 0 t50 0 v-32 h-150 z" fill="rgba(255,255,255,.85)"/>
+    <path d="M-100 118 q25 12 50 0 t50 0 t50 0 v32 h-150 z" fill="rgba(255,255,255,.85)"/>
+    <rect x="-100" y="-150" width="200" height="300" fill="none" stroke="rgba(255,255,255,.9)" stroke-width="3"/>
+    <text x="0" y="14" text-anchor="middle" font-family="'Great Vibes','Brush Script MT',cursive" font-size="86" fill="#fff">Coca-Cola</text>
+    <text x="0" y="70" text-anchor="middle" font-family="sans-serif" font-weight="700" font-size="20" letter-spacing="4" fill="rgba(255,255,255,.92)">OPEN HAPPINESS</text>
+    <!-- liserés chrome -->
+    <rect x="-105" y="-180" width="210" height="18" rx="8" fill="#D7DDE1"/>
+    <rect x="-105" y="162" width="210" height="18" rx="8" fill="#D7DDE1"/>
+    <circle cx="0" cy="-171" r="6" fill="#8A9399"/>
+  </g>
+  <text x="400" y="540" text-anchor="middle" font-family="'Great Vibes','Brush Script MT',cursive" font-size="40" fill="#ffffff" opacity=".92">Le goût qui ouvre les happy</text>
+</svg>

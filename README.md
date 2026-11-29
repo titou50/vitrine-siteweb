@@ -58,6 +58,13 @@ Les sites de test sont organisés dans des dossiers individuels pour faciliter l
 - **Techniques démontrées** : Lenis smooth scroll, GSAP ScrollTrigger, Particles.js, loading screen animé, parallax, text reveal, hover micro-interactions, custom cursor, prefers-reduced-motion respect, gradient text, counter animations.
 - **Ressources utilisées** : Unsplash (images), Google Fonts (typographie), Phosphor (icônes)
 
+### Coca-Cola Classic
+- **Dossier** : `coca-cola/`
+- **Type** : Landing page commerciale immersive - site de démonstration non officiel
+- **Description** : Page d'accueil CTA d'achat suivant la DA Coca-Cola Classic (rouge `#F40009`, canette aluminium + étiquette contour blanc, mot-symbole script, slogan Open Happiness). Scène **WebGL 3D procédurale** (Three.js, canette sans asset externe, éclairage chrome, bloom, particules) + **motion design** (GSAP ScrollTrigger, scène cinématographique scroll-driven, séquence hero, révélations, count-up, CTA magnétiques). Niveau 3D 3 / motion dial 9. `prefers-reduced-motion`, fallback sans WebGL, accessibilité, conformité légale (cookies, CGU, RGPD).
+- **Techniques démontrées** : Three.js (RoomEnvironment, MeshPhysicalMaterial, CanvasTexture, PMREMGenerator), UnrealBloomPass, GSAP ScrollTrigger, smooth scroll, responsive, count-up, boutons magnétiques.
+- **Ressources utilisées** : Google Fonts (Great Vibes, Cormorant Garamond, DM Sans), CDN three@0.160.0, GSAP 3.12.5. Aucun asset 3D externe.
+
 ## 🛠️ Technologies Utilisées
 
 - **HTML5 / CSS3** (styles personnalisés, pas de framework)
@@ -74,6 +81,7 @@ Ce repo est déployé sur Vercel et accessible à l'adresse :
 - **Vitrine principale** : https://vitrine-siteweb.vercel.app/
 - **Kebab La Fontaine** : https://vitrine-siteweb.vercel.app/kebab-la-fontaine
 - **ONŌ Club** : https://vitrine-siteweb.vercel.app/ono-club
+- **Coca-Cola** : https://vitrine-siteweb.vercel.app/coca-cola
 
 ## 📫 Contact
 
@@ -81,4 +89,4 @@ Pour toute question sur le skill ou les sites web, n'hésitez pas à me contacte
 
 ---
 
-Dernière mise à jour : 28 novembre 2026
+Dernière mise à jour : 29 novembre 2026

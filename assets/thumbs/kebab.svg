@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" role="img" aria-label="Kebab La Fontaine">
+  <rect width="800" height="600" fill="#FFFFFF"/>
+  <rect x="0" y="0" width="800" height="14" fill="#FF8C42"/>
+  <circle cx="640" cy="120" r="90" fill="#4ECDC4" opacity=".25"/>
+  <circle cx="120" cy="480" r="110" fill="#FF8C42" opacity=".18"/>
+  <text x="60" y="300" font-family="Sora,Inter,sans-serif" font-weight="800" font-size="84" fill="#1A1A2E">KEBAB</text>
+  <text x="60" y="392" font-family="Sora,Inter,sans-serif" font-weight="800" font-size="84" fill="#FF8C42">LA FONTAINE</text>
+  <text x="62" y="440" font-family="Inter,sans-serif" font-weight="500" font-size="26" fill="#6B7280">Young · Pop · Simple · Aesthetic</text>
+  <rect x="60" y="478" width="180" height="10" rx="5" fill="#FF8C42"/>
+  <text x="60" y="540" font-family="Inter,sans-serif" font-size="22" fill="#1A1A2E">48 Rue Maréchal Joffre, Nantes</text>
+</svg>
