@@ -987,3 +987,36 @@ section, [id] { scroll-margin-top: 96px; }
 .member { text-align: center; }
 .member h3 { letter-spacing: .04em; }
 
+
+/* ============ aerer + UI la grille principes (.studio__grid / .principle) ============ */
+.studio__grid { display: grid; gap: clamp(16px, 2.4vw, 32px); margin-top: clamp(28px, 5vw, 52px); }
+@media (min-width: 760px) { .studio__grid { grid-template-columns: repeat(3, 1fr); } }
+
+.principle {
+    position: relative; isolation: isolate; overflow: hidden;
+    padding: clamp(24px, 3.5vw, 44px); border-radius: 16px;
+    border: 1px solid currentColor; background: transparent;
+    transition: transform .35s cubic-bezier(.22,1,.36,1), border-color .3s ease, letter-spacing .3s ease;
+}
+.principle::before {   /* voile qui se revele */
+    content: ""; position: absolute; inset: 0; z-index: -1; background: currentColor; opacity: 0; transition: opacity .4s ease;
+}
+.principle::after {    /* accent filet en haut */
+    content: ""; position: absolute; left: clamp(24px,3.5vw,44px); right: clamp(24px,3.5vw,44px); top: 0; height: 2px;
+    background: currentColor; transform: scaleX(0); transform-origin: left; transition: transform .4s cubic-bezier(.22,1,.36,1);
+}
+.principle:hover { transform: translateY(-6px); letter-spacing: .01em; }
+.principle:hover::before { opacity: .05; }
+.principle:hover::after { transform: scaleX(1); }
+.principle .principle__num {
+    display: inline-block; font-variant-numeric: tabular-nums; letter-spacing: .14em;
+    margin-bottom: clamp(14px, 2vw, 22px); opacity: .7; transition: opacity .3s ease, transform .3s ease;
+}
+.principle:hover .principle__num { opacity: 1; transform: translateX(3px); }
+.principle h3 { margin-bottom: .5em; }
+.principle p { opacity: .85; max-width: 36ch; }
+@media (prefers-reduced-motion: reduce) {
+    .principle, .principle::before, .principle::after, .principle .principle__num { transition: none; }
+    .principle:hover { transform: none; }
+}
+
