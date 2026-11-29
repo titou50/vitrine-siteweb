@@ -1029,3 +1029,13 @@ section, [id] { scroll-margin-top: 96px; }
 }
 .manifesto em { font-style: italic; color: currentColor; }
 
+
+/* bouton contact Instagram aux couleurs d'Instagram - degrade exact (canonique logo) */
+.contact__insta {
+    background: linear-gradient(45deg, #f09433 0%, #e6683c 25%, #dc2743 50%, #cc2366 75%, #bc1888 100%);
+    background-color: #bc1888; /* fallback */
+    border-color: transparent !important; color: #ffffff !important;
+}
+.contact__insta i, .contact__insta span { color: #ffffff !important; }
+.contact__insta:hover { filter: brightness(1.08); transform: translateY(-3px); }
+
