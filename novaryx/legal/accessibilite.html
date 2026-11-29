@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex">
+  <title>Accessibilité — Novaryx</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=DM+Sans:wght@400;500&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/style.css">
+  <style>
+    .legal { max-width: 74ch; margin: 0 auto; padding: clamp(96px, 12vw, 160px) clamp(20px,5vw,48px) clamp(56px,8vw,96px); line-height: 1.7; }
+    .legal h1 { font-size: clamp(2rem,5vw,3.2rem); margin-bottom: .4em; }
+    .legal .legal__kicker { letter-spacing:.18em; text-transform:uppercase; font-size:.78rem; opacity:.7; }
+    .legal h2 { font-size:1.25rem; margin: 2em 0 .5em; letter-spacing:.01em; }
+    .legal p, .legal li { opacity:.88; margin-bottom:.7em; }
+    .legal ul { padding-left:1.2em; margin:.5em 0 1em; }
+    .legal li { margin-bottom:.45em; }
+    .legal .placeholder { background: rgba(255,180,0,.18); border:1px dashed currentColor; border-radius:6px; padding:.1em .4em; font-family:'JetBrains Mono',monospace; font-size:.85em; }
+    .legal .note { border-left:3px solid currentColor; padding:.8em 1em; opacity:.8; font-size:.92em; margin:1.5em 0; }
+    .footer { border-top:1px solid rgba(255,255,255,.12); }
+  </style>
+</head>
+<body>
+  <header class="nav">
+    <a class="nav__brand" href="../index.html" aria-label="Novaryx - accueil"><span class="nav__mark" aria-hidden="true"></span><span>NOVARYX</span></a>
+    <a class="nav__actions" href="../index.html#contact" style="margin-left:auto;">Contact</a>
+  </header>
+  <main class="legal" id="main">
+    <p class="legal__kicker">RGAA / WCAG</p>
+    <h1>Accessibilité</h1>
+    
+<div class="note"><strong>Brouillon.</strong> Document généré comme modèle, à <strong>compléter</strong> (<span class="placeholder">[À COMPLÉTER]</span>) avec vos données réelles et à faire <strong>valider par un juriste</strong>. Ce n'est pas un conseil juridique. Texte soumis au droit français/UE.</div>
+<h2>1. Engagement</h2>
+<p>Novaryx s'engage à rendre son Site accessible conformément à la réglementation (RGAA 4.1 / WCAG 2.1-2.2 niveau AA).</p>
+<h2>2. État de conformité</h2>
+<p><span class="placeholder">[ex. « non conforme » / « partiellement conforme » + audit]</span>. Des améliorations sont en cours.</p>
+<h2>3. Bonnes pratiques présentes</h2>
+<ul>
+<li>Navigation clavier + <strong>focus visible</strong>.</li>
+<li>Contrastes texte/fond (WCAG AA visé).</li>
+<li><code>prefers-reduced-motion</code> respecté ; animations non bloquantes.</li>
+<li>Scène 3D (canvas) <code>aria-hidden</code> ; contenu critique en HTML.</li>
+<li><code>alt</code>, <code>aria-label</code>, landmarks, <code>lang="fr"</code>.</li>
+</ul>
+<h2>4. Non conformes / dérogations</h2>
+<p><span class="placeholder">[liste ou « aucune connue »]</span>.</p>
+<h2>5. Signalement & contact</h2>
+<p>Difficulté rencontrée : <a href="mailto:novaryx.entreprise@gmail.com">novaryx.entreprise@gmail.com</a>. Réponse sous <span class="placeholder">[délai]</span>. Recours : Défenseur des droits (defenseurdesdroits.fr).</p>
+
+  </main>
+  <footer class="footer">
+    <span class="footer__brand">NOVARYX</span>
+    <nav class="footer__legal" aria-label="Mentions légales">
+      <a href="cgu.html">CGU</a><a href="confidentialite.html">Confidentialité (RGPD)</a><a href="mentions-legales.html">Mentions légales</a><a href="cookies.html">Cookies</a><a href="accessibilite.html">Accessibilité</a>
+    </nav>
+    <p class="footer__note">Brouillon à compléter et valider par un juriste. <a href="../index.html">← Retour au site</a></p>
+  </footer>
+</body>
+</html>
