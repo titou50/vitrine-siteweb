@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" role="img" aria-label="Coca-Cola Pulse - Cyberpunk FUI">
+  <defs><linearGradient id="m" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#9AA3A9"/><stop offset=".4" stop-color="#E3E8EB"/><stop offset=".7" stop-color="#C4CBCF"/><stop offset="1" stop-color="#9AA3A9"/></linearGradient></defs>
+  <rect width="800" height="600" fill="#080A12"/>
+  <g opacity=".12" stroke="#5EEAD4" stroke-width="1"><path d="M0 48h800M0 96h800M0 144h800M0 192h800M0 240h800M0 288h800M0 336h800M0 384h800M0 432h800M0 480h800M0 528h800M0 576h800"/><path d="M48 0v600M96 0v600M144 0v600M192 0v600M240 0v600M288 0v600M336 0v600M384 0v600M432 0v600M480 0v600M528 0v600M576 0v600M624 0v600M672 0v600M720 0v600M768 0v600"/></g>
+  <rect x="60" y="90" width="200" height="420" rx="14" fill="none" stroke="#FF1E3C" stroke-width="2" opacity=".7"/>
+  <rect x="540" y="90" width="200" height="420" rx="14" fill="none" stroke="#5EEAD4" stroke-width="2" opacity=".5"/>
+  <g transform="translate(400 300)"><circle cx="-60" cy="-60" r="10" fill="#FF1E3C"/><circle cx="55" cy="-75" r="8" fill="#5EEAD4"/><circle cx="70" cy="55" r="9" fill="#FF1E3C"/><circle cx="-65" cy="60" r="7" fill="#5EEAD4"/>
+    <rect x="-100" y="-160" width="200" height="320" rx="14" fill="url(#m)"/><rect x="-92" y="-145" width="184" height="290" rx="10" fill="#F40009"/>
+    <rect x="-100" y="-160" width="200" height="15" rx="6" fill="#d7dde1"/><rect x="-100" y="145" width="200" height="15" rx="6" fill="#d7dde1"/>
+    <text x="0" y="14" text-anchor="middle" font-family="Galada,cursive" font-size="78" fill="#fff">Coca-Cola</text></g>
+  <text x="400" y="540" text-anchor="middle" font-family="'Space Grotesk',sans-serif" font-weight="700" font-size="40" letter-spacing="8" fill="#FF1E3C">PULSE</text>
+</svg>
