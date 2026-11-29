@@ -505,6 +505,51 @@
             .hero-right { align-items: center; text-align: center; }
             .side-title { align-self: center; text-align: center; }
         }
+    
+/* ================= Responsive mobile (<=600px) ================= */
+@media (max-width: 600px) {
+    /* le no-scroll total ne tient pas sur mobile : autoriser le scroll */
+    body { overflow: auto !important; height: auto !important; min-height: 100svh; }
+    .hero { min-height: 100svh; height: auto; padding-bottom: 90px; padding-top: 84px; }
+    .hero-inner { padding-inline: 18px; }
+
+    /* header compact */
+    .header { padding: 1rem 4%; }
+    .nav { display: none; }
+    .contact-btn { padding: .6rem 1.1rem; font-size: .8rem; }
+
+    /* titres reduits */
+    .main-title, .side-title { font-size: clamp(2.6rem, 13vw, 4rem); white-space: normal; }
+    .hero-left, .hero-right { width: 100%; padding: 2rem 0 1.5rem; gap: 1.4rem; }
+
+    /* colonnes empilees ; can centree reduit */
+    .hero-content { display: flex; flex-direction: column; gap: 1.2rem; }
+    .hero-right { order: 3; align-items: stretch; text-align: left; }
+    .hero-center { order: 1; }
+    .main-product-3d { width: 100vw; height: 42vh; top: 38%; }
+    .hero-left { order: 0; }
+
+    /* berries / leaves moins envahissants */
+    .berry { filter: drop-shadow(0 6px 12px rgba(0,0,0,.25)); }
+    .leaf { width: 44px !important; height: 44px !important; }
+
+    /* carte saveur + CTA pleine largeur */
+    .carousel-cards { flex-direction: column; width: 100%; }
+    .card { width: 100%; }
+    .product-carousel { width: 100%; align-items: stretch; }
+    .carousel-nav { justify-content: center; }
+    .primary-btn { width: 100%; justify-content: center; }
+    .hero-cta { width: 100%; }
+
+    /* bulles moins denses */
+    .bubble-img { max-width: 26px; }
+}
+@media (max-width: 390px) {
+    .main-title, .side-title { font-size: clamp(2.2rem, 12vw, 3.2rem); }
+    .main-product-3d { height: 38vh; }
+    .contact-btn { display: none; }
+}
+
     </style>
 </head>
 <body>
@@ -527,7 +572,7 @@
             <a href="#" class="nav-item">Eco</a>
             <a href="#" class="nav-item">Reviews</a>
         </nav>
-        <button class="contact-btn">Contact Us</button>
+        <a class="contact-btn" href="shop.html"Contact Us</a>
     </header>
 
     <!-- Hero -->
@@ -554,10 +599,10 @@
                     all in one sleek design.
                 </p>
                 <div class="cta-group">
-                    <button class="primary-btn">
+                    <a class="primary-btn" href="shop.html"
                         Shop Now
                         <span class="plus-icon">+</span>
-                    </button>
+                    </a>
                 </div>
                 <div class="award-badge">
                     <div class="award-icon">
@@ -619,8 +664,8 @@
                         </div>
                     </div>
                     <div class="carousel-nav">
-                        <button class="nav-arrow">←</button>
-                        <button class="nav-arrow">→</button>
+                        <a class="nav-arrow" href="shop.html" aria-label="Précédent">←</a>
+                        <a class="nav-arrow" href="shop.html" aria-label="Suivant">→</a>
                     </div>
                 </div>
                 <h2 class="side-title large-animation-1">
