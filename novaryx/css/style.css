@@ -1020,3 +1020,12 @@ section, [id] { scroll-margin-top: 96px; }
     .principle:hover { transform: none; }
 }
 
+
+/* partie 1 : aerer le texte .manifesto */
+.manifesto {
+    max-width: 22ch; margin: clamp(18px, 3vw, 34px) 0 clamp(28px, 5vw, 52px);
+    line-height: 1.15; letter-spacing: -.01em; text-wrap: balance;
+    font-size: clamp(1.8rem, 4.2vw, 3.4rem);
+}
+.manifesto em { font-style: italic; color: currentColor; }
+
