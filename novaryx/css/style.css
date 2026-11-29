@@ -899,3 +899,44 @@ body.loaded .ltr:nth-child(7) { animation-delay: .58s; }
   .ltr, .cursor__ring, .grain, .grain--fine, .marquee__track, .hero__cue i::after, .scanlines { animation: none !important; }
   .preloader { display: none; }
 }
+
+/* ===================== LAYOUT PASS (mise en page, minimal) ===================== */
+
+/* 1. Hero 3D : contenu net au-dessus du canvas ; largeur de lecture ; CTA clair */
+.hero { position: relative; }
+.hero__canvas { position: absolute; inset: 0; z-index: 0; }
+.hero__inner { position: relative; z-index: 2; }
+.hero__sub { max-width: 46ch; }
+.hero__title { max-width: 18ch; }
+/* fallback sans WebGL (si scene.js pose body.no-webgl) */
+body.no-webgl .hero__canvas { display: none; }
+
+/* 2. Largeur de lecture : corps <= 75ch ; titres plus larges ; max-width global conservé */
+p, li, .lead, .section__intro, .section__lead { max-width: 72ch; }
+
+/* 3. Rythme vertical : clamp + scroll-margin sous nav fixe */
+section, [id] { scroll-margin-top: 96px; }
+.hero, .section { padding-block: clamp(48px, 8vw, 120px); }
+
+/* 4. Alignement : grille 8pt + gap cohérent */
+:root { --grid: 8px; }
+.nav__actions { gap: 1rem; }
+
+/* 5. Focus : visible + clair */
+:focus-visible { outline: 3px solid currentColor; outline-offset: 3px; border-radius: 4px; }
+
+/* 5. Responsive : cassures 1440 / 1024 / 768 / 390 */
+@media (max-width: 1440px) { .hero__title { max-width: 16ch; } }
+@media (max-width: 1080px) { /* existant */ }
+@media (max-width: 1024px) { section { scroll-margin-top: 80px; } }
+@media (max-width: 768px) {
+  .hero__title { max-width: 100%; }
+  .hero__sub { max-width: 100%; }
+  .hero__inner { padding-inline: clamp(16px, 5vw, 28px); }
+}
+@media (max-width: 760px) { /* existant */ }
+@media (max-width: 390px) {
+  .hero__title { font-size: clamp(2.2rem, 11vw, 3.2rem); }
+  .nav__actions { gap: .75rem; }
+}
+
