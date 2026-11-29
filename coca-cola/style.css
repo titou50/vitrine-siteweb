@@ -9,6 +9,7 @@
   /* Palette (source : DA Coca-Cola) */
   --coke-red:        #F40009;
   --coke-red-deep:   #C4000A;
+  --coke-red-text:   #C4000A;   /* accent TEXTE : contraste WCAG ≥4.5 sur clair */
   --coke-red-glow:   #FF2A33;
   --coke-ink:        #14110F;
   --coke-ink-soft:   #3A3431;
@@ -152,7 +153,7 @@ button { font: inherit; cursor: pointer; border: 0; background: none; color: inh
 .stage__glow {
   position: absolute; left: 50%; top: 55%; width: min(80vmin, 720px); height: min(80vmin, 720px);
   transform: translate(-50%, -50%);
-  background: radial-gradient(circle, color-mix(in srgb, var(--coke-red) 22%, transparent) 0%, transparent 65%);
+  background: radial-gradient(circle, color-mix(in srgb, var(--coke-red) 12%, transparent) 0%, transparent 65%);
   filter: blur(20px); pointer-events: none;
 }
 .nojs { position: absolute; inset: auto 0 50%; text-align: center; color: var(--coke-ink); }
@@ -166,7 +167,17 @@ main { position: relative; z-index: 1; }
   display: flex; align-items: center;
   padding: calc(var(--nav-h) + var(--sp-12)) clamp(var(--sp-4), 6vw, var(--sp-24)) var(--sp-24);
 }
-.scene__copy { max-width: 640px; width: 100%; }
+.scene__copy {
+  max-width: 640px; width: 100%;
+  color: var(--coke-ink);
+  /* contraste garanti : panneau lisible par-dessus la scène 3D */
+  background: color-mix(in srgb, var(--coke-cream) 90%, transparent);
+  border: 1px solid color-mix(in srgb, var(--coke-ink) 8%, transparent);
+  border-radius: var(--radius);
+  padding: clamp(20px, 3vw, 40px);
+  backdrop-filter: blur(8px);
+  box-shadow: 0 18px 50px -30px rgba(0,0,0,.35);
+}
 .scene--hero .scene__copy { max-width: 720px; }
 .scene--alt .scene__copy { margin-left: auto; }
 .scene--buy { align-items: flex-start; }
@@ -177,17 +188,17 @@ main { position: relative; z-index: 1; }
 
 .eyebrow {
   text-transform: uppercase; letter-spacing: .22em; font-size: var(--t-sm);
-  font-weight: 700; color: var(--coke-red);
+  font-weight: 700; color: var(--coke-red-text);
   margin-bottom: var(--sp-4);
 }
-.accent { color: var(--coke-red); }
+.accent { color: var(--coke-red-text); }
 
 .hero__title { margin-bottom: var(--sp-4); }
 .hero__slogan {
   font-family: var(--font-display); font-size: var(--t-xl); font-weight: 500;
   margin-bottom: var(--sp-4); color: var(--coke-ink-soft);
 }
-.hero__slogan em { color: var(--coke-red); font-style: italic; }
+.hero__slogan em { color: var(--coke-red-text); font-style: italic; }
 .hero__sub { color: var(--coke-ink-soft); max-width: 46ch; margin-bottom: var(--sp-8); }
 
 /* ---------- CTA ---------- */
@@ -255,7 +266,7 @@ main { position: relative; z-index: 1; }
 /* ---------- Stats ---------- */
 .stats { display: flex; flex-wrap: wrap; gap: var(--sp-8); margin-top: var(--sp-8); }
 .stats div { display: flex; flex-direction: column; }
-.stats strong { font-family: var(--font-display); font-size: var(--t-2xl); color: var(--coke-red); line-height: 1; }
+.stats strong { font-family: var(--font-display); font-size: var(--t-2xl); color: var(--coke-red-text); line-height: 1; }
 .stats span { font-size: var(--t-sm); color: var(--coke-ink-soft); letter-spacing: .04em; }
 
 /* ---------- Quote ---------- */
@@ -290,7 +301,7 @@ main { position: relative; z-index: 1; }
 .product-card__info { flex: 1; }
 .product-card__meta { font-size: var(--t-sm); color: var(--coke-ink-soft); margin-top: var(--sp-1); }
 .product-card__row { display: flex; align-items: center; justify-content: space-between; gap: var(--sp-3); margin-top: var(--sp-4); flex-wrap: wrap; }
-.price { font-family: var(--font-display); font-size: var(--t-xl); font-weight: 700; color: var(--coke-red); }
+.price { font-family: var(--font-display); font-size: var(--t-xl); font-weight: 700; color: var(--coke-red-text); }
 .price small { display: block; font-family: var(--font-body); font-size: .7rem; font-weight: 400; color: var(--coke-ink-soft); letter-spacing: .04em; }
 
 .qty { display: inline-flex; align-items: center; gap: var(--sp-2); background: color-mix(in srgb, var(--coke-ink) 5%, transparent); border-radius: 999px; padding: var(--sp-1); }
@@ -337,6 +348,13 @@ main { position: relative; z-index: 1; }
 .cookie__actions { display: flex; gap: var(--sp-2); }
 .cookie__actions .btn--ghost { color: var(--coke-cream); border-color: rgba(255,255,255,.3); }
 .cookie[hidden] { display: none; }
+
+/* ---------- Texture : grain fin papier + film (petit effet de texture) ---------- */
+body::after {
+  content: ''; position: fixed; inset: 0; z-index: 9999; pointer-events: none;
+  opacity: .045; mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
 
 /* ---------- Reveal (motion) ---------- */
 /* Sans JS, tout est visible. GSAP anime l'opacité/transform en inline. */

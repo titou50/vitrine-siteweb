@@ -118,50 +118,98 @@ function makeLabelTexture() {
   return tex;
 }
 
-/* ---------- Canette 3D ---------- */
+/* ---------- Canette 3D (réaliste + forme iconique Coca-Cola) ---------- */
+function makeScratchRoughness() {
+  const S = 256, c = document.createElement('canvas'); c.width = S; c.height = S;
+  const x = c.getContext('2d');
+  x.fillStyle = '#9a9a9a'; x.fillRect(0, 0, S, S);
+  // micro-rayures fines (texture métal usée)
+  x.strokeStyle = 'rgba(255,255,255,0.5)'; x.lineWidth = 1;
+  for (let i = 0; i < 80; i++) {
+    const px = Math.random() * S, y0 = Math.random() * S * 0.6;
+    x.beginPath(); x.moveTo(px, y0); x.lineTo(px + (Math.random() - 0.5) * 3, y0 + S * 0.2 + Math.random() * S * 0.4); x.stroke();
+  }
+  // bruit subtil
+  for (let i = 0; i < 1500; i++) { const v = Math.random() * 255; x.fillStyle = `rgba(${v},${v},${v},0.06)`; x.fillRect(Math.random() * S, Math.random() * S, 1, 1); }
+  const tex = new THREE.CanvasTexture(c); tex.wrapS = tex.wrapT = THREE.RepeatWrapping; tex.repeat.set(3, 1); return tex;
+}
+
+function addCondensation(group, radius, count) {
+  const dropletMat = new THREE.MeshPhysicalMaterial({
+    color: 0xffffff, metalness: 0, roughness: 0.06, transparent: true, opacity: 0.5,
+    clearcoat: 1, clearcoatRoughness: 0.02, ior: 1.33, envMapIntensity: 1.4, depthWrite: false,
+  });
+  const geo = new THREE.SphereGeometry(1, 12, 12);
+  const inst = new THREE.InstancedMesh(geo, dropletMat, count);
+  const dummy = new THREE.Object3D();
+  for (let i = 0; i < count; i++) {
+    const a = Math.random() * Math.PI * 2;
+    const y = (Math.random() * 2 - 1) * 1.42;   // éviter les calottes
+    const r = radius + Math.random() * 0.005;
+    dummy.position.set(Math.cos(a) * r, y, Math.sin(a) * r);
+    const s = 0.004 + Math.random() * 0.02;      // petites gouttes
+    const stretch = 1 + Math.random() * 1.4;     // légère élongation
+    dummy.scale.set(s, s * stretch, s);
+    dummy.rotation.set(0, a, 0);
+    dummy.updateMatrix(); inst.setMatrixAt(i, dummy.matrix);
+  }
+  inst.instanceMatrix.needsUpdate = true;
+  group.add(inst);
+  return inst;
+}
+
 function buildCan(labelTex) {
   const group = new THREE.Group();
+  const scratch = makeScratchRoughness();
 
+  // aluminium chrome
   const metal = new THREE.MeshPhysicalMaterial({
-    color: CHROME, metalness: 1, roughness: 0.26, envMapIntensity: 1.25,
+    color: CHROME, metalness: 1, roughness: 0.24, roughnessMap: scratch, envMapIntensity: 1.35,
   });
   const metalCap = new THREE.MeshPhysicalMaterial({
-    color: 0xD7DDE1, metalness: 1, roughness: 0.2, envMapIntensity: 1.4,
+    color: 0xD7DDE1, metalness: 1, roughness: 0.18, roughnessMap: scratch, envMapIntensity: 1.5,
   });
 
-  // corps aluminium (creux, la couche rouge recouvre)
-  const body = new THREE.Mesh(new THREE.CylinderGeometry(1, 1, 3.2, 128, 1, true), metal);
+  // corps (creux, la couche rouge recouvre) — cylindre net = forme iconique canette
+  const body = new THREE.Mesh(new THREE.CylinderGeometry(1, 1, 3.2, 160, 1, true), metal);
   group.add(body);
 
-  // Ã©tiquette rouge contour
+  // étiquette rouge contour Coca-Cola
   const labelMat = new THREE.MeshPhysicalMaterial({
-    map: labelTex, color: 0xffffff, metalness: 0.1, roughness: 0.45,
-    clearcoat: 0.5, clearcoatRoughness: 0.35, envMapIntensity: 0.9,
+    map: labelTex, color: 0xffffff, metalness: 0.08, roughness: 0.42,
+    clearcoat: 0.6, clearcoatRoughness: 0.3, envMapIntensity: 1.0,
   });
-  const label = new THREE.Mesh(new THREE.CylinderGeometry(1.006, 1.006, 2.5, 128, 1, true), labelMat);
+  const label = new THREE.Mesh(new THREE.CylinderGeometry(1.006, 1.006, 2.5, 160, 1, true), labelMat);
   group.add(label);
 
-  // calottes haut/bas (chrome)
-  const topRing = new THREE.Mesh(new THREE.TorusGeometry(0.96, 0.06, 24, 96), metalCap);
+  // calotte haut + anneau + ouverture chrome
+  const topRing = new THREE.Mesh(new THREE.TorusGeometry(0.97, 0.06, 24, 96), metalCap);
   topRing.rotation.x = Math.PI / 2; topRing.position.y = 1.6; group.add(topRing);
-  const topCap = new THREE.Mesh(new THREE.CircleGeometry(0.96, 96), metalCap);
+  const topCap = new THREE.Mesh(new THREE.CircleGeometry(0.97, 96), metalCap);
   topCap.rotation.x = -Math.PI / 2; topCap.position.y = 1.6; group.add(topCap);
-  // liserÃ© de pression haut
-  const pullTab = new THREE.Mesh(new THREE.TorusGeometry(0.18, 0.04, 16, 48), metalCap);
-  pullTab.rotation.x = Math.PI / 2; pullTab.position.set(0, 1.62, -0.25); group.add(pullTab);
-  const rivet = new THREE.Mesh(new THREE.CylinderGeometry(0.1, 0.1, 0.05, 24), metalCap);
-  rivet.position.set(0, 1.62, -0.25); group.add(rivet);
+  const opening = new THREE.Mesh(new THREE.TorusGeometry(0.12, 0.025, 16, 48), metalCap);
+  opening.rotation.x = Math.PI / 2; opening.position.set(0, 1.615, -0.18); group.add(opening);
+  // pull-tab (onglet)
+  const pullTab = new THREE.Mesh(new THREE.TorusGeometry(0.17, 0.035, 16, 48), metalCap);
+  pullTab.rotation.x = Math.PI / 2; pullTab.position.set(0, 1.63, -0.20); group.add(pullTab);
+  const rivet = new THREE.Mesh(new THREE.CylinderGeometry(0.09, 0.09, 0.05, 24), metalCap);
+  rivet.position.set(0, 1.62, -0.20); group.add(rivet);
 
-  const botRing = new THREE.Mesh(new THREE.TorusGeometry(0.98, 0.07, 24, 96), metalCap);
+  // calotte bas + anneau + ressort bas chrome
+  const botRing = new THREE.Mesh(new THREE.TorusGeometry(0.99, 0.07, 24, 96), metalCap);
   botRing.rotation.x = Math.PI / 2; botRing.position.y = -1.6; group.add(botRing);
-  const botCap = new THREE.Mesh(new THREE.CircleGeometry(0.98, 96), metalCap);
+  const botCap = new THREE.Mesh(new THREE.CircleGeometry(0.99, 96), metalCap);
   botCap.rotation.x = Math.PI / 2; botCap.position.y = -1.6; group.add(botCap);
+  const botRidge = new THREE.Mesh(new THREE.TorusGeometry(0.86, 0.03, 16, 72), metalCap);
+  botRidge.rotation.x = Math.PI / 2; botRidge.position.y = -1.55; group.add(botRidge);
+
+  // givre / condensation — petits effets de texture
+  addCondensation(group, 1.01, reducedMotion ? 40 : 90);
 
   group.userData.metal = metal;
   group.userData.label = labelMat;
   return group;
 }
-
 /* ---------- Particules (bulles + flocons) ---------- */
 function buildParticles(count, { color, size, rise, spread }) {
   const geo = new THREE.BufferGeometry();
