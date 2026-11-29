@@ -940,3 +940,50 @@ section, [id] { scroll-margin-top: 96px; }
   .nav__actions { gap: .75rem; }
 }
 
+
+/* ===================== Novaryx layout adds ===================== */
+
+/* (1) aere le label de section "01 Le studio" + bel effet UI */
+.section__label {
+    display: inline-flex; align-items: center; gap: .8rem;
+    margin: 0 0 clamp(28px, 5vw, 56px); padding: .5rem 1rem .5rem .85rem;
+    letter-spacing: .18em; text-transform: uppercase; line-height: 1.4;
+    border: 1px solid currentColor; border-radius: 999px;
+    position: relative; overflow: hidden; isolation: isolate;
+    transition: color .3s ease, letter-spacing .3s ease, padding .3s ease;
+}
+.section__label::before {   /* filet qui se dessine */
+    content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 3px;
+    background: currentColor; transform: scaleY(0); transform-origin: bottom;
+    transition: transform .4s cubic-bezier(.22,1,.36,1); z-index: -1;
+}
+.section__label:hover { letter-spacing: .24em; padding-left: 1.1rem; }
+.section__label:hover::before { transform: scaleY(1); }
+.section__label span {           /* numero "01" en accent */
+    font-variant-numeric: tabular-nums; opacity: .7;
+    border-right: 1px solid currentColor; padding-right: .8rem;
+    transition: transform .3s ease, opacity .3s ease;
+}
+.section__label:hover span { opacity: 1; transform: translateX(2px); }
+@media (prefers-reduced-motion: reduce) {
+    .section__label, .section__label::before, .section__label span { transition: none; }
+}
+
+/* (2) contacts : boutons beaux + logo de chaque service */
+.contact__actions { display: flex; flex-wrap: wrap; gap: 1rem; align-items: stretch; }
+.contact-btn {
+    display: inline-flex; align-items: center; gap: .7rem; line-height: 1.2;
+    transition: transform .25s cubic-bezier(.22,1,.36,1), box-shadow .25s ease, background .25s ease, border-color .25s ease;
+}
+.contact-btn i { font-size: 1.35em; }
+.contact-btn:hover { transform: translateY(-3px); }
+.contact__tel { display: inline-flex; align-items: center; gap: .7rem; }
+.contact__tel .contact__tel-label { font-weight: 700; }
+.contact__tel .contact__tel-num { opacity: .8; font-variant-numeric: tabular-nums; }
+.contact__insta { }
+@media (max-width: 600px) { .contact__actions { flex-direction: column; } .contact-btn { justify-content: center; width: 100%; } }
+
+/* (1) equipe : juste notre nom */
+.member { text-align: center; }
+.member h3 { letter-spacing: .04em; }
+
