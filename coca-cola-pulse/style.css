@@ -9,7 +9,7 @@
   /* Palette (source : DA Coca-Cola) */
   --coke-red:        #F40009;
   --coke-red-deep:   #C4000A;
-  --coke-red-text:   #C4000A;   /* accent TEXTE : contraste WCAG ≥4.5 sur clair */
+  --coke-red-text:   #C4000A;   /* accent TEXTE : contraste WCAG â‰¥4.5 sur clair */
   --coke-red-glow:   #FF2A33;
   --coke-ink:        #14110F;
   --coke-ink-soft:   #3A3431;
@@ -25,7 +25,7 @@
   --font-display: 'Cormorant Garamond', Georgia, serif;
   --font-body:    'DM Sans', system-ui, sans-serif;
 
-  /* Échelle type (1.25) */
+  /* Ã‰chelle type (1.25) */
   --t-sm:   clamp(.8rem, .78rem + .15vw, .9rem);
   --t-base: clamp(1rem, .98rem + .2vw, 1.1rem);
   --t-lg:   clamp(1.25rem, 1.15rem + .5vw, 1.5rem);
@@ -382,7 +382,7 @@ body.no-webgl .stage #scene { display: none; }
   .stats { gap: var(--sp-6); }
   .product-card { flex-direction: column; align-items: stretch; text-align: left; }
 }
-/* ================= PULSE � CYBERPUNK / SCI-FI FUI ================= */
+/* ================= PULSE — CYBERPUNK / SCI-FI FUI ================= */
 :root{--coke-cream:#080A12;--coke-ink:#E8F0FF;--coke-ink-soft:#9DB4D0;--coke-red:#FF1E3C;--coke-red-text:#FF4D63;--coke-red-deep:#C4000A;--coke-red-glow:#FF3D55;--gold:#00F5D4;}
 body{background:#080A12;color:#E8F0FF;}
 .scene__copy{background:rgba(8,10,20,.86);border:1px solid rgba(0,245,212,.25);color:#E8F0FF;box-shadow:0 0 40px -10px rgba(255,30,60,.25);}
@@ -420,7 +420,7 @@ body::before{content:'';position:fixed;inset:0;z-index:9998;pointer-events:none;
 .nav__cta{background:#C4000A;color:#fff;}
 .nav__cta:hover{background:#A00007;}
 .cookie__actions .btn--primary{background:#C4000A;}
-/* footer noir sur noir corrig� */
+/* footer noir sur noir corrigé */
 .footer{background:#05060C;color:#E8F0FF;}
 .footer-line{color:#C3D4EA;}
 .footer-line strong{color:#fff;}

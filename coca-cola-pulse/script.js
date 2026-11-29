@@ -55,7 +55,7 @@ function drawSnowflake(ctx, cx, cy, r, color) {
   }
 }
 
-/* Étiquette canette Coca-Cola dessinée sur canvas → texture */
+/* Ã‰tiquette canette Coca-Cola dessinée sur canvas â†’ texture */
 function makeLabelTexture() {
   const W = 2048, H = 1024;
   const c = document.createElement('canvas');
@@ -118,12 +118,12 @@ function makeLabelTexture() {
   return tex;
 }
 
-/* ---------- Canette 3D (r�aliste + forme iconique Coca-Cola) ---------- */
+/* ---------- Canette 3D (réaliste + forme iconique Coca-Cola) ---------- */
 function makeScratchRoughness() {
   const S = 256, c = document.createElement('canvas'); c.width = S; c.height = S;
   const x = c.getContext('2d');
   x.fillStyle = '#9a9a9a'; x.fillRect(0, 0, S, S);
-  // micro-rayures fines (texture m�tal us�e)
+  // micro-rayures fines (texture métal usée)
   x.strokeStyle = 'rgba(255,255,255,0.5)'; x.lineWidth = 1;
   for (let i = 0; i < 80; i++) {
     const px = Math.random() * S, y0 = Math.random() * S * 0.6;
@@ -144,11 +144,11 @@ function addCondensation(group, radius, count) {
   const dummy = new THREE.Object3D();
   for (let i = 0; i < count; i++) {
     const a = Math.random() * Math.PI * 2;
-    const y = (Math.random() * 2 - 1) * 1.42;   // �viter les calottes
+    const y = (Math.random() * 2 - 1) * 1.42;   // éviter les calottes
     const r = radius + Math.random() * 0.005;
     dummy.position.set(Math.cos(a) * r, y, Math.sin(a) * r);
     const s = 0.004 + Math.random() * 0.02;      // petites gouttes
-    const stretch = 1 + Math.random() * 1.4;     // l�g�re �longation
+    const stretch = 1 + Math.random() * 1.4;     // légère élongation
     dummy.scale.set(s, s * stretch, s);
     dummy.rotation.set(0, a, 0);
     dummy.updateMatrix(); inst.setMatrixAt(i, dummy.matrix);
@@ -170,11 +170,11 @@ function buildCan(labelTex) {
     color: 0xD7DDE1, metalness: 1, roughness: 0.18, roughnessMap: scratch, envMapIntensity: 1.5,
   });
 
-  // corps (creux, la couche rouge recouvre) � cylindre net = forme iconique canette
+  // corps (creux, la couche rouge recouvre) — cylindre net = forme iconique canette
   const body = new THREE.Mesh(new THREE.CylinderGeometry(1, 1, 3.2, 160, 1, true), metal);
   group.add(body);
 
-  // �tiquette rouge contour Coca-Cola
+  // étiquette rouge contour Coca-Cola
   const labelMat = new THREE.MeshPhysicalMaterial({
     map: labelTex, color: 0xffffff, metalness: 0.08, roughness: 0.42,
     clearcoat: 0.6, clearcoatRoughness: 0.3, envMapIntensity: 1.0,
@@ -203,7 +203,7 @@ function buildCan(labelTex) {
   const botRidge = new THREE.Mesh(new THREE.TorusGeometry(0.86, 0.03, 16, 72), metalCap);
   botRidge.rotation.x = Math.PI / 2; botRidge.position.y = -1.55; group.add(botRidge);
 
-  // givre / condensation � petits effets de texture
+  // givre / condensation — petits effets de texture
   addCondensation(group, 1.01, reducedMotion ? 40 : 90);
 
   group.userData.metal = metal;
@@ -243,7 +243,7 @@ function animateParticles(points, dt, t) {
 }
 
 /* ============================================================
-   INIT SCÈNE
+   INIT SCÃˆNE
    ============================================================ */
 const canvas = document.getElementById('scene');
 let renderer, scene, camera, can, bubbles, snow, composer, renderPass, bloomPass;
@@ -485,7 +485,7 @@ const originalLabel = buyLabel ? buyLabel.textContent : '';
 buyBtn?.addEventListener('click', () => {
   buyBtn.classList.add('is-loading');
   const label = buyLabel ? buyLabel.textContent : originalLabel;
-  if (buyLabel) buyLabel.textContent = 'Ouverture…';
+  if (buyLabel) buyLabel.textContent = 'Ouvertureâ€¦';
   window.setTimeout(() => {
     buyBtn.classList.remove('is-loading');
     if (buyLabel) buyLabel.textContent = originalLabel;
@@ -499,7 +499,7 @@ buyBtn?.addEventListener('click', () => {
   }, 550);
 });
 
-/* hero CTA → smooth scroll déjà géré par anchor + scroll-behavior */
+/* hero CTA â†’ smooth scroll déjÃ  géré par anchor + scroll-behavior */
 
 /* ============================================================
    Bandeau cookies (conformité Pass 4)
