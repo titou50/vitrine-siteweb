@@ -1,19 +1,19 @@
 /* ============================================================
-   Coca-Cola Classic — Landing 3D + Motion
+   Coca-Cola Classic Ã¢Â€Â” Landing 3D + Motion
    DA : rouge Coca-Cola, canette aluminium, contour blanc, script
-   Anti-IA : pas de crème+terracotta, pas de Inter+Playfair,
-   pas de transition:all, pas de fade-up générique.
+   Anti-IA : pas de crÃƒÂ¨me+terracotta, pas de Inter+Playfair,
+   pas de transition:all, pas de fade-up gÃƒÂ©nÃƒÂ©rique.
    ============================================================ */
 
 :root {
   /* Palette (source : DA Coca-Cola) */
   --coke-red:        #F40009;
   --coke-red-deep:   #C4000A;
-  --coke-red-text:   #C4000A;   /* accent TEXTE : contraste WCAG ≥4.5 sur clair */
+  --coke-red-text:   #C4000A;   /* accent TEXTE : contraste WCAG Ã¢Â‰Â¥4.5 sur clair */
   --coke-red-glow:   #FF2A33;
   --coke-ink:        #14110F;
   --coke-ink-soft:   #3A3431;
-  --coke-cream:      #FFF8F2;   /* pas de crème IA #F4F1EA : base rosée */
+  --coke-cream:      #FFF8F2;   /* pas de crÃƒÂ¨me IA #F4F1EA : base rosÃƒÂ©e */
   --coke-white:      #FFFFFF;
   --chrome:          #E3E8EB;
   --chrome-dark:     #9AA3A9;
@@ -25,7 +25,7 @@
   --font-display: 'Cormorant Garamond', Georgia, serif;
   --font-body:    'DM Sans', system-ui, sans-serif;
 
-  /* Échelle type (1.25) */
+  /* ÃƒÂ‰chelle type (1.25) */
   --t-sm:   clamp(.8rem, .78rem + .15vw, .9rem);
   --t-base: clamp(1rem, .98rem + .2vw, 1.1rem);
   --t-lg:   clamp(1.25rem, 1.15rem + .5vw, 1.5rem);
@@ -37,7 +37,7 @@
   --sp-1: 4px; --sp-2: 8px; --sp-3: 12px; --sp-4: 16px;
   --sp-6: 24px; --sp-8: 32px; --sp-12: 48px; --sp-16: 64px; --sp-24: 96px;
 
-  /* Motion : signature easing + 3 durées */
+  /* Motion : signature easing + 3 durÃƒÂ©es */
   --ease-out:    cubic-bezier(.22, 1, .36, 1);
   --ease-in:     cubic-bezier(.55, 0, 1, .45);
   --ease-soft:   cubic-bezier(.4, 0, .2, 1);
@@ -91,7 +91,7 @@ button { font: inherit; cursor: pointer; border: 0; background: none; color: inh
 }
 .skip-link:focus-visible { top: var(--sp-4); }
 
-/* Focus visible — jamais retiré */
+/* Focus visible Ã¢Â€Â” jamais retirÃƒÂ© */
 :focus-visible {
   outline: 3px solid var(--coke-red);
   outline-offset: 3px;
@@ -135,8 +135,7 @@ button { font: inherit; cursor: pointer; border: 0; background: none; color: inh
 }
 .nav__links a:not(.nav__cta):hover { color: var(--coke-ink); }
 .nav__links a:not(.nav__cta):hover::after { transform: scaleX(1); transform-origin: left; }
-.nav__cta {
-  background: var(--coke-red); color: var(--coke-white);
+.nav__cta { background: var(--coke-red-deep); color: var(--coke-white);
   padding: var(--sp-3) var(--sp-4); border-radius: 999px; font-weight: 700; font-size: var(--t-sm);
   box-shadow: 0 8px 24px -8px color-mix(in srgb, var(--coke-red) 60%, transparent);
   transition: transform var(--dur-quick) var(--ease-out), box-shadow var(--dur-standard) var(--ease-out), background var(--dur-quick) var(--ease-out);
@@ -170,7 +169,7 @@ main { position: relative; z-index: 1; }
 .scene__copy {
   max-width: 640px; width: 100%;
   color: var(--coke-ink);
-  /* contraste garanti : panneau lisible par-dessus la scène 3D */
+  /* contraste garanti : panneau lisible par-dessus la scÃƒÂ¨ne 3D */
   background: color-mix(in srgb, var(--coke-cream) 90%, transparent);
   border: 1px solid color-mix(in srgb, var(--coke-ink) 8%, transparent);
   border-radius: var(--radius);
@@ -182,7 +181,7 @@ main { position: relative; z-index: 1; }
 .scene--alt .scene__copy { margin-left: auto; }
 .scene--buy { align-items: flex-start; }
 
-/* Décalage éditorial alterné (variance, pas grille IA) */
+/* DÃƒÂ©calage ÃƒÂ©ditorial alternÃƒÂ© (variance, pas grille IA) */
 .scene--alt { justify-content: flex-end; }
 .scene[data-scene="1"] .scene__copy { margin-right: 6vw; }
 
@@ -216,7 +215,7 @@ main { position: relative; z-index: 1; }
   white-space: nowrap;
 }
 .btn--primary {
-  background: var(--coke-red); color: var(--coke-white);
+  background: var(--coke-red-deep); color: var(--coke-white);
   box-shadow: 0 12px 30px -10px color-mix(in srgb, var(--coke-red) 65%, transparent);
 }
 .btn--primary:hover { background: var(--coke-red-deep); transform: translateY(-3px); box-shadow: 0 18px 40px -10px color-mix(in srgb, var(--coke-red) 75%, transparent); }
@@ -234,7 +233,7 @@ main { position: relative; z-index: 1; }
 .btn--sm { padding: var(--sp-2) var(--sp-4); font-size: var(--t-sm); }
 .btn.is-loading { opacity: .75; pointer-events: none; }
 
-/* magnetic géré en JS via transform ; on garde une transition douce */
+/* magnetic gÃƒÂ©rÃƒÂ© en JS via transform ; on garde une transition douce */
 .btn--magnetic { transition: transform var(--dur-quick) var(--ease-out), background var(--dur-quick) var(--ease-out), box-shadow var(--dur-standard) var(--ease-out); }
 
 /* ---------- Trust ---------- */
@@ -357,7 +356,7 @@ body::after {
 }
 
 /* ---------- Reveal (motion) ---------- */
-/* Sans JS, tout est visible. GSAP anime l'opacité/transform en inline. */
+/* Sans JS, tout est visible. GSAP anime l'opacitÃƒÂ©/transform en inline. */
 .reveal { opacity: 1; transform: none; }
 
 /* ---------- prefers-reduced-motion ---------- */

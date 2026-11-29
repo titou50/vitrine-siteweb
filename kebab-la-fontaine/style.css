@@ -10,7 +10,7 @@
   --surface: #FFFFFF;
   --ink: #16140F;        /* texte */
   --ink-soft: #4A463F;
-  --muted: #7C776C;
+  --muted: #6B665C;   /* contraste WCAG ≥4.5 */
   --line: rgba(22,20,15,.14);
   --accent: #B23A2A;     /* rouge profond, PAS terracotta #D97757 */
   --accent-soft: #F1E2DC;

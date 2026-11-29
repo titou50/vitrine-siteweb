@@ -413,3 +413,24 @@ body::before{content:'';position:fixed;inset:0;z-index:9998;pointer-events:none;
 @keyframes glitch{0%,100%{transform:translate(0,0);text-shadow:0 0 18px rgba(255,30,60,.55);}92%{transform:translate(0,0);}94%{transform:translate(-3px,1px);text-shadow:-2px 0 #00F5D4,2px 0 #FF1E3C;}96%{transform:translate(3px,-1px);text-shadow:2px 0 #00F5D4,-2px 0 #FF1E3C;}98%{transform:translate(0,0);}}
 @media (prefers-reduced-motion:reduce){.wordmark--xl{animation:none;}}
 
+/* --- CONTRASTE WCAG PULSE (cyberpunk) --- */
+:root{--coke-white:#E8F0FF;}
+.btn--primary{background:#C4000A;color:#fff;box-shadow:0 0 24px rgba(255,30,60,.4);}
+.btn--primary:hover{background:#A00007;}
+.nav__cta{background:#C4000A;color:#fff;}
+.nav__cta:hover{background:#A00007;}
+.cookie__actions .btn--primary{background:#C4000A;}
+/* footer noir sur noir corrigé */
+.footer{background:#05060C;color:#E8F0FF;}
+.footer-line{color:#C3D4EA;}
+.footer-line strong{color:#fff;}
+.footer-line.muted{color:#9DB4D0;}
+.footer-legal a{color:#9DB4D0;}
+.footer__cols a{color:#9DB4D0;}
+.footer__cols h4{color:#E8F0FF;}
+.footer__brand p{color:#9DB4D0;opacity:1;}
+.footer__copy{color:#9DB4D0;opacity:1;}
+.footer__brand .wordmark{color:#FF4D63;}
+/* skip-link */
+.skip-link{background:#080A12;color:#E8F0FF;border:1px solid rgba(0,245,212,.4);}
+
