@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>AETHER — L'intelligence qui vous entoure</title>
+  <meta name="description" content="Aether. Aether Core, appareil d'IA spatiale. Aether OS. L'intelligence qui vous entoure. Spatial UI + 3D + motion. Site de démonstration.">
+  <meta name="theme-color" content="#070A12">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&family=Space+Mono&display=swap" rel="stylesheet">
+
+  <!-- Phosphor icons -->
+  <script src="https://cdn.jsdelivr.net/npm/@phosphor-icons/web@2.1.1"></script>
+  <!-- GSAP + ScrollTrigger -->
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+  <!-- Lenis -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/lenis@1.2.3/dist/lenis.css">
+  <script src="https://cdn.jsdelivr.net/npm/lenis@1.2.3/dist/lenis.min.js"></script>
+
+  <!-- Three.js -->
+  <script type="importmap">{ "imports": { "three": "https://unpkg.com/three@0.160.0/build/three.module.js", "three/addons/": "https://unpkg.com/three@0.160.0/examples/jsm/" } }</script>
+
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="aether">
+
+  <a class="skip-link" href="#main">Aller au contenu</a>
+
+  <header class="nav" id="nav">
+    <a class="nav__brand" href="#top" aria-label="Aether - accueil">
+      <span class="logo-mark" aria-hidden="true"></span><span class="logo-name">AETHER</span>
+    </a>
+    <nav class="nav__menu" id="navMenu" aria-label="Navigation">
+      <a href="#manifeste">Manifeste</a>
+      <a href="#core">Aether Core</a>
+      <a href="#features">Fonctions</a>
+      <a href="#specs">Specs</a>
+      <a href="#pricing">Pricing</a>
+    </nav>
+    <div class="nav__cta-group">
+      <a href="#preorder" class="btn btn--ghost btn--sm">Aether OS</a>
+      <a href="#preorder" class="btn btn--primary btn--sm btn--magnetic"><span>Précommander</span> <i class="ph ph-arrow-right" aria-hidden="true"></i></a>
+    </div>
+    <button class="nav-toggle" id="navToggle" aria-label="Ouvrir le menu" aria-expanded="false"><i class="ph ph-list" aria-hidden="true"></i></button>
+  </header>
+
+  <div class="marquee" aria-hidden="true"><div class="marquee__track">
+    <span>AETHER&nbsp;✦&nbsp;INTELLIGENCE&nbsp;SPATIALE&nbsp;✦&nbsp;PRIVACY-FIRST&nbsp;✦&nbsp;ON-DEVICE&nbsp;AI&nbsp;✦&nbsp;AETHER&nbsp;OS&nbsp;✦&nbsp;PROCEDURAL&nbsp;3D&nbsp;✦&nbsp;</span>
+    <span>AETHER&nbsp;✦&nbsp;INTELLIGENCE&nbsp;SPATIALE&nbsp;✦&nbsp;PRIVACY-FIRST&nbsp;✦&nbsp;ON-DEVICE&nbsp;AI&nbsp;✦&nbsp;AETHER&nbsp;OS&nbsp;✦&nbsp;PROCEDURAL&nbsp;3D&nbsp;✦&nbsp;</span>
+  </div></div>
+
+  <div class="stage" aria-hidden="true"><canvas id="scene"></canvas><div class="stage__glow"></div></div>
+
+  <main id="main">
+
+    <!-- HERO -->
+    <section class="scene scene--hero" id="top" data-scene="0">
+      <div class="scene__copy">
+        <p class="eyebrow reveal">Aether Core · Bêta 2027</p>
+        <h1 class="hero__title reveal"><span class="kw" data-split>L'intelligence</span><span class="kw kw--accent" data-split>qui vous entoure.</span></h1>
+        <p class="hero__sub reveal">Un appareil d'IA spatiale, <strong>100 % on-device</strong>. Voit, comprend, agit dans votre espace. Sans cloud. Sans compromis.</p>
+        <div class="cta-row reveal">
+          <a href="#preorder" class="btn btn--primary btn--xl btn--magnetic"><span>Précommander Aether Core</span> <i class="ph ph-arrow-right" aria-hidden="true"></i></a>
+          <a href="#core" class="btn btn--ghost"><i class="ph ph-play-circle" aria-hidden="true"></i><span>Voir la démo</span></a>
+        </div>
+        <ul class="trust reveal" role="list"><li>Fabriqué en Europe</li><li>Réparable</li><li>Privacy-first</li></ul>
+      </div>
+      <div class="scroll-cue" aria-hidden="true"><span class="scroll-cue__label">Scroller</span><i class="ph ph-arrow-down" aria-hidden="true"></i></div>
+    </section>
+
+    <!-- MANIFESTO -->
+    <section class="scene scene--wide" id="manifeste" data-scene="1">
+      <div class="scene__copy">
+        <p class="eyebrow reveal">01 — Manifeste</p>
+        <h2 class="kw section-title" data-split>Pas un assistant.<span class="accent"> Un environnement.</span></h2>
+        <p class="lead reveal">Aether ne s'installe pas dans une app. Il dissout l'interface. L'intelligence devient ambiante, contextuelle, silencieuse — une couche qui s'adapte à vous, pas l'inverse.</p>
+      </div>
+    </section>
+
+    <!-- AETHER CORE -->
+    <section class="scene scene--wide" id="core" data-scene="2">
+      <div class="scene__copy">
+        <p class="eyebrow reveal">02 — Aether Core</p>
+        <h2 class="kw section-title" data-split>La forme de<span class="accent"> l'intelligence.</span></h2>
+        <p class="lead reveal">Orbe en verre borosilicate, cœur émissif modulaire, anneaux cinétiques. Fabriqué à la main. Réparable. Mis à jour pour durer 10 ans.</p>
+        <div class="spec-row reveal" role="list">
+          <div role="listitem"><strong>NPU 48 TOPS</strong><span>on-device</span></div>
+          <div role="listitem"><strong>0 cloud</strong><span>par défaut</span></div>
+          <div role="listitem"><strong>10 ans</strong><span>garantie</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FEATURES bento -->
+    <section class="scene scene--wide scene--alt" id="features" data-scene="3">
+      <div class="scene__copy scene__copy--wide">
+        <p class="eyebrow reveal">03 — Fonctions</p>
+        <h2 class="kw section-title" data-split>Ce qu'il<span class="accent"> comprend.</span></h2>
+        <div class="bento reveal">
+          <article class="bento__cell bento__cell--lg"><i class="ph ph-eye" aria-hidden="true"></i><h3>Spatial seeing</h3><p>Perception profonde de votre pièce, objets, mains, intention.</p></article>
+          <article class="bento__cell"><i class="ph ph-brain" aria-hidden="true"></i><h3>On-device LLM</h3><p>Modèle local, mémoire éphémère.</p></article>
+          <article class="bento__cell"><i class="ph ph-waveform" aria-hidden="true"></i><h3>Audio spatial</h3><p>Comprend tones, pas juste mots.</p></article>
+          <article class="bento__cell"><i class="ph ph-shield-check" aria-hidden="true"></i><h3>Privacy-first</h3><p>Rien ne sort. Chiffrement local.</p></article>
+          <article class="bento__cell"><i class="ph ph-robot" aria-hidden="true"></i><h3>Agent mode</h3><p>Agit avec confirmation humaine.</p></article>
+          <article class="bento__cell bento__cell--wide"><i class="ph ph-puzzle-piece" aria-hidden="true"></i><h3>Open runtime</h3><p>Modèles tiers, sandboxés, remplaçables.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <!-- SPECS -->
+    <section class="scene scene--wide" id="specs" data-scene="3">
+      <div class="scene__copy scene__copy--wide">
+        <p class="eyebrow reveal">04 — Spécifications</p>
+        <h2 class="kw section-title" data-split>Sous la<span class="accent"> coque.</span></h2>
+        <div class="specs reveal" role="table" aria-label="Spécifications">
+          <div role="row"><span role="rowheader">Compute</span><span role="cell">NPU 48 TOPS + GPU, silencieux</span></div>
+          <div role="row"><span role="rowheader">Mémoire</span><span role="cell">32 Go LPDDR5X · 1 To NVMe</span></div>
+          <div role="row"><span role="rowheader">Capteurs</span><span role="cell">LiDAR · stéréo · IMU · micros annul. bruit</span></div>
+          <div role="row"><span role="rowheader">Audio</span><span role="cell">Spatial 360° · enceintes internes</span></div>
+          <div role="row"><span role="rowheader">Connectivité</span><span role="cell">Wi-Fi 7 · BT 5.4 · Thread · Matter</span></div>
+          <div role="row"><span role="rowheader">Énergie</span><span role="cell">Filaire + batterie de secours 8 h</span></div>
+          <div role="row"><span role="rowheader">Matériaux</span><span role="cell">Borosilicate + alu recyclé</span></div>
+        </div>
+        <div class="stats reveal" role="list">
+          <div role="listitem"><strong data-count="48">0</strong><span>TOPS</span></div>
+          <div role="listitem"><strong data-count="99" data-suffix=",9%">0</strong><span>privacy</span></div>
+          <div role="listitem"><strong data-count="10" data-suffix=" ans">0</strong><span>durée</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- RESOURCES showcase -->
+    <section class="scene scene--wide scene--alt" id="ressources" data-scene="3">
+      <div class="scene__copy scene__copy--wide">
+        <p class="eyebrow reveal">05 — Sous le capot (design)</p>
+        <h2 class="kw section-title" data-split>Toutes les<span class="accent"> ressources.</span></h2>
+        <p class="lead reveal">Ce site n'utilise pas un seul effet décoratif gratuit. Chaque couche sert l'intention.</p>
+        <div class="chip-grid reveal" id="resGrid"></div>
+      </div>
+    </section>
+
+    <!-- QUOTE -->
+    <section class="scene scene--wide scene--quote" data-scene="3">
+      <blockquote class="quote reveal"><p>«&nbsp;La meilleure intelligence est celle qu'on oublie.&nbsp;»</p><cite>— Manifeste Aether</cite></blockquote>
+    </section>
+
+    <!-- PRICING -->
+    <section class="scene scene--wide" id="pricing" data-scene="3">
+      <div class="scene__copy scene__copy--wide">
+        <p class="eyebrow reveal">06 — Pricing</p>
+        <h2 class="kw section-title" data-split>Un prix<span class="accent"> juste.</span></h2>
+        <div class="pricing reveal">
+          <article class="price-card">
+            <h3>Aether Core</h3><p class="price-card__tag">Appareil</p>
+            <p class="price-card__amount"><strong>799</strong> €</p>
+            <ul role="list"><li>NPU 48 TOPS</li><li>10 ans + réparable</li><li>Garantie 2 ans</li></ul>
+            <a href="#preorder" class="btn btn--ghost">Choisir</a>
+          </article>
+          <article class="price-card price-card--featured">
+            <span class="price-card__badge">Recommandé</span>
+            <h3>Aether Core + OS Pro</h3><p class="price-card__tag">Bundle</p>
+            <p class="price-card__amount"><strong>999</strong> €</p>
+            <ul role="list"><li>Tout inclus</li><li>Aether OS Pro</li><li>Support prioritaire</li></ul>
+            <a href="#preorder" class="btn btn--primary btn--magnetic"><span>Précommander</span></a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- PREORDER -->
+    <section class="scene scene--wide scene--cta" id="preorder" data-scene="4">
+      <div class="scene__copy scene__copy--wide cta">
+        <p class="eyebrow reveal">Bêta 2027</p>
+        <h2 class="kw section-title" data-split>Entrez dans<span class="accent"> l'air.</span></h2>
+        <p class="lead reveal">Précommandez Aether Core. Livraison bêta Q1 2027. Paiement sécurisé. Réservation remboursable.</p>
+        <div class="cta-row reveal">
+          <button type="button" class="btn btn--primary btn--xl btn--magnetic" id="preorderBtn"><span id="preorderLabel">Précommander — 799 €</span> <i class="ph ph-arrow-right" aria-hidden="true"></i></button>
+          <a href="#specs" class="btn btn--ghost">Relire les specs</a>
+        </div>
+        <p class="cta__note reveal" id="preorderNote" role="status" aria-live="polite"></p>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="footer" aria-label="Pied de page">
+    <div class="footer__top">
+      <div><span class="logo-name">AETHER</span><p class="footer__tag">L'intelligence qui vous entoure.</p></div>
+      <div class="footer__cols">
+        <div><h4>Produit</h4><ul role="list"><li><a href="#core">Aether Core</a></li><li><a href="#specs">Specs</a></li><li><a href="#pricing">Pricing</a></li></ul></div>
+        <div><h4>Aether OS</h4><ul role="list"><li><a href="#features">Fonctions</a></li><li><a href="#ressources">Ressources</a></li><li><a href="#manifeste">Manifeste</a></li></ul></div>
+        <div><h4>Éthique</h4><ul role="list"><li><a href="#main">Privacy</a></li><li><a href="#main">Durabilité</a></li><li><a href="#main">Réparabilité</a></li></ul></div>
+      </div>
+    </div>
+    <div class="footer__legal">
+      <p><strong>Aether</strong> — marque & site de <strong>démonstration</strong>, entreprise fictive. Aucune commande réelle.</p>
+      <nav aria-label="Mentions légales"><a href="#main">CGU</a><a href="#main">Confidentialité</a><a href="#main">Mentions légales</a><a href="#main">Cookies</a><a href="#main">Accessibilité</a></nav>
+      <p class="footer__copy">© 2026 Aether. Tous droits réservés. Page de démonstration.</p>
+    </div>
+  </footer>
+
+  <div class="cookie" id="cookie" role="region" aria-label="Cookies" hidden>
+    <p>Cookies pour mesurer l'audience. Aucun suivi tiers.</p>
+    <div class="cookie__actions"><button type="button" class="btn btn--ghost btn--sm" id="cookieRefuse">Refuser</button><button type="button" class="btn btn--primary btn--sm" id="cookieAccept">Accepter</button></div>
+  </div>
+
+  <script type="module" src="script.js"></script>
+</body>
+</html>

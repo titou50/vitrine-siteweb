@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" role="img" aria-label="Aether - marque tech inventée">
+  <defs>
+    <radialGradient id="orb" cx=".4" cy=".4" r=".5"><stop offset="0" stop-color="#5EEAD4"/><stop offset=".6" stop-color="#818CF8"/><stop offset="1" stop-color="#C084FC"/></radialGradient>
+    <radialGradient id="bg" cx=".5" cy=".5" r=".6"><stop offset="0" stop-color="#0C111C"/><stop offset="1" stop-color="#070A12"/></radialGradient>
+  </defs>
+  <rect width="800" height="600" fill="url(#bg)"/>
+  <circle cx="400" cy="300" r="230" fill="none" stroke="#5EEAD4" stroke-width="1.5" opacity=".5"/>
+  <circle cx="400" cy="300" r="180" fill="none" stroke="#818CF8" stroke-width="1.5" opacity=".45" transform="rotate(-18 400 300)"/>
+  <circle cx="400" cy="300" r="120" fill="url(#orb)" opacity=".85"/>
+  <circle cx="400" cy="300" r="120" fill="none" stroke="#CFEFFF" stroke-width="2" opacity=".4"/>
+  <circle cx="400" cy="300" r="45" fill="#5EEAD4"/>
+  <circle cx="400" cy="300" r="18" fill="#C084FC"/>
+  <text x="400" y="520" text-anchor="middle" font-family="'Space Grotesk',system-ui,sans-serif" font-weight="700" font-size="46" letter-spacing="6" fill="#EAF1FF">AETHER</text>
+  <text x="400" y="556" text-anchor="middle" font-family="monospace" font-size="20" letter-spacing="3" fill="#5EEAD4">L'INTELLIGENCE QUI VOUS ENTOURE</text>
+</svg>
