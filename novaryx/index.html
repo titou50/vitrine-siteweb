@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Novaryx — Design · Code · 3D</title>
+<meta name="description" content="Novaryx — studio créatif. Design, code et 3D pour des expériences digitales qui marquent l'esprit." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=DM+Sans:wght@400;500&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="css/style.css" />
+<script type="importmap">
+{ "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js" } }
+</script>
+</head>
+<body>
+
+  <!-- textures -->
+  <div class="grain" aria-hidden="true"></div>
+  <div class="grain grain--fine" aria-hidden="true"></div>
+  <div class="scanlines" aria-hidden="true"></div>
+  <div class="cursor" aria-hidden="true"><div class="cursor__dot"></div></div>
+  <div class="progress" aria-hidden="true"><span id="progressBar"></span></div>
+
+  <!-- préchargeur -->
+  <div class="preloader" id="preloader" aria-hidden="true">
+    <div class="preloader__content">
+      <div class="preloader__word">N<span>OVARYX</span></div>
+      <div class="preloader__counter">
+        <i id="loadBar"></i>
+        <em id="loadNum">000</em>
+      </div>
+      <div class="preloader__note">CHARGEMENT</div>
+    </div>
+    <div class="preloader__curtain preloader__curtain--top"></div>
+    <div class="preloader__curtain preloader__curtain--bottom"></div>
+  </div>
+
+  <!-- nav -->
+  <header class="nav" id="nav">
+    <a href="#hero" class="nav__brand" data-magnetic>
+      <span class="nav__mark">◆</span><span>NOVARYX</span>
+    </a>
+    <nav class="nav__links" data-magnetic>
+      <a href="#studio">Studio</a>
+      <a href="#services">Savoir-faire</a>
+      <a href="#equipe">Équipe</a>
+      <a href="#contact" class="btn btn--neon btn--sm">Contact</a>
+    </nav>
+  </header>
+
+  <main>
+
+    <!-- HERO 3D -->
+    <section class="hero" id="hero">
+      <canvas id="scene" class="hero__canvas" aria-hidden="true"></canvas>
+      <div class="hero__inner">
+        <p class="hero__eyebrow reveal" data-cursor><span class="dot"></span>Studio créatif — Nantes</p>
+        <h1 class="hero__title" aria-label="Novaryx">
+          <span class="ltr">N</span><span class="ltr">O</span><span class="ltr">V</span><span class="ltr">A</span><span class="ltr">R</span><span class="ltr">Y</span><span class="ltr">X</span>
+        </h1>
+        <p class="hero__sub reveal">Design. Code. 3D. Des expériences qui restent.</p>
+        <div class="hero__actions reveal">
+          <a href="#studio" class="btn btn--neon" data-magnetic data-cursor><span>Découvrir</span></a>
+          <a href="#contact" class="btn btn--ghost" data-magnetic data-cursor><span>Démarrer un projet</span></a>
+        </div>
+      </div>
+      <div class="hero__scroll reveal" data-cursor>
+        <span>Scroll</span><i></i>
+      </div>
+    </section>
+
+    <!-- MARQUEE -->
+    <div class="marquee" aria-hidden="true">
+      <div class="marquee__track">
+        <span>Branding</span><span class="marquee__sep">✦</span>
+        <span>Motion design</span><span class="marquee__sep">✦</span>
+        <span>Sites 3D</span><span class="marquee__sep">✦</span>
+        <span>WebGL</span><span class="marquee__sep">✦</span>
+        <span>Design d'interface</span><span class="marquee__sep">✦</span>
+        <span>Branding</span><span class="marquee__sep">✦</span>
+        <span>Motion design</span><span class="marquee__sep">✦</span>
+        <span>Sites 3D</span><span class="marquee__sep">✦</span>
+        <span>WebGL</span><span class="marquee__sep">✦</span>
+        <span>Design d'interface</span><span class="marquee__sep">✦</span>
+      </div>
+    </div>
+
+    <!-- STUDIO -->
+    <section class="studio" id="studio">
+      <p class="section__label reveal"><span>01</span> Le studio</p>
+      <h2 class="manifesto reveal">
+        Des interfaces <em>souvent sages</em>, rarement <em>oubliées</em>. Nous fusionneons design, code et 3D pour construire l'inattendu.
+      </h2>
+      <div class="studio__grid">
+        <article class="principle reveal"><span class="principle__num">— 01</span><h3>Obsession du détail</h3><p>Chaque pixel, chaque octet, compte.</p></article>
+        <article class="principle reveal"><span class="principle__num">— 02</span><h3>Rythme</h3><p>Le mouvement donne la mémoire.</p></article>
+        <article class="principle reveal"><span class="principle__num">— 03</span><h3>Choc technique</h3><p>Ce qui impressionne, reste.</p></article>
+      </div>
+      <div class="stats">
+        <div class="stat reveal"><b data-count="60">0</b><span>projets livrés</span></div>
+        <div class="stat reveal"><b data-count="24">0</b><span>récompenses design</span></div>
+        <div class="stat reveal"><b data-count="100" data-suffix="%">0</b><span>clients fidélisés</span></div>
+        <div class="stat reveal"><b data-count="4">0</b><span>fondateurs, 1 ambition</span></div>
+      </div>
+    </section>
+
+    <!-- SAVOIR-FAIRE -->
+    <section class="services" id="services">
+      <p class="section__label reveal"><span>02</span> Savoir-faire</p>
+      <div class="rows">
+        <a href="#contact" class="row" data-cursor style="--i:0">
+          <span class="row__index">01</span>
+          <h3 class="row__title">Design d'identité</h3>
+          <p class="row__desc">Une marque qui s'impose, d'un regard.</p>
+          <span class="row__arrow">→</span>
+        </a>
+        <a href="#contact" class="row" data-cursor style="--i:1">
+          <span class="row__index">02</span>
+          <h3 class="row__title">Motion design</h3>
+          <p class="row__desc">Du rythme, du geste, de la signature.</p>
+          <span class="row__arrow">→</span>
+        </a>
+        <a href="#contact" class="row" data-cursor style="--i:2">
+          <span class="row__index">03</span>
+          <h3 class="row__title">Sites 3D & WebGL</h3>
+          <p class="row__desc">Des expériences qui ne passent pas inaperçues.</p>
+          <span class="row__arrow">→</span>
+        </a>
+        <a href="#contact" class="row" data-cursor style="--i:3">
+          <span class="row__index">04</span>
+          <h3 class="row__title">Développement</h3>
+          <p class="row__desc">Du code précis, performant, durable.</p>
+          <span class="row__arrow">→</span>
+        </a>
+      </div>
+    </section>
+
+    <!-- ÉQUIPE -->
+    <section class="equipe" id="equipe">
+      <p class="section__label reveal"><span>03</span> Les fondateurs</p>
+      <div class="members">
+        <article class="member reveal" style="--i:0"><span class="member__role">Co-fondateur</span><h3>Blaise Dumas</h3><p>Direction artistique</p></article>
+        <article class="member reveal" style="--i:1"><span class="member__role">Co-fondateur</span><h3>Hai Minh Vu</h3><p>Motion & 3D</p></article>
+        <article class="member reveal" style="--i:2"><span class="member__role">Co-fondateur</span><h3>Titouan Delaporte</h3><p>Design d'interface</p></article>
+        <article class="member reveal" style="--i:3"><span class="member__role">Co-fondateur</span><h3>Léo Ouvrard</h3><p>Développement</p></article>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section class="contact" id="contact">
+      <h2 class="contact__wordmark" aria-label="Contactez Novaryx">
+        <span class="ltr">N</span><span class="ltr">O</span><span class="ltr">V</span><span class="ltr">A</span><span class="ltr">R</span><span class="ltr">Y</span><span class="ltr">X</span>
+      </h2>
+      <p class="contact__line reveal">Un projet ? Parlons-en.</p>
+      <div class="contact__actions reveal">
+        <a class="btn btn--neon btn--lg" href="mailto:novaryx.entreprise@gmail.com" data-magnetic data-cursor><span>novaryx.entreprise@gmail.com</span></a>
+        <a class="contact__tel" href="tel:+33611148247" data-magnetic data-cursor>
+          <span class="contact__tel-label">Appeler</span>
+          <span class="contact__tel-num">06 11 14 82 47</span>
+        </a>
+        <a class="contact__tel contact__insta" href="https://www.instagram.com/novaryx_entreprise/" target="_blank" rel="noopener noreferrer" data-magnetic data-cursor>Instagram @novaryx_entreprise</a>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="footer">
+    <span class="footer__brand">◆ NOVARYX</span>
+    <span class="footer__loc">Nantes — © <span id="year"></span></span>
+    <a href="#hero" class="footer__top" data-magnetic data-cursor>Haut ↑</a>
+      <nav class="footer__legal" aria-label="Mentions légales"><a href="#main">CGU</a><a href="#main">Politique de confidentialité (RGPD)</a><a href="#main">Mentions légales</a><a href="#main">Gestion des cookies</a><a href="#main">Accessibilité</a></nav><p class="footer__note">Site de NOVARYX. Textes juridiques (CGU, confidentialité, mentions, cookies) à compléter et valider par l’éditeur avant production. Conformité légale : CGU + RGPD + mentions + cookies requis (Pass 4).</p>
+  </footer><script src="js/main.js"></script>
+  <script type="module" src="js/scene.js"></script></body>
+</html>
