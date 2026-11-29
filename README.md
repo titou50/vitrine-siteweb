@@ -58,11 +58,6 @@ Les sites de test sont organisés dans des dossiers individuels pour faciliter l
 - **Techniques démontrées** : Lenis smooth scroll, GSAP ScrollTrigger, Particles.js, loading screen animé, parallax, text reveal, hover micro-interactions, custom cursor, prefers-reduced-motion respect, gradient text, counter animations.
 - **Ressources utilisées** : Unsplash (images), Google Fonts (typographie), Phosphor (icônes)
 
-### Brocante LAURENCE - Honfleur
-- **Dossier** : `brocante-laurence/`
-- **Type** : Brocante / cabinet de curiosités (site racine)
-- **Description** : "Lumineux et Artisanal". Palette `#FAFAF9`/`#6B4B3A`/`#88B04B`/`#4A90E2`. Playfair Display + Inter. Objets uniques, galerie, avis, journal. *(NB: images `picsum.photos` à remplacer.)*
-
 ### Coca-Cola Classic
 - **Dossier** : `coca-cola/`
 - **Type** : Landing page commerciale immersive - site de démonstration non officiel
@@ -86,7 +81,6 @@ Ce repo est déployé sur Vercel et accessible à l'adresse :
 - **Vitrine principale** : https://vitrine-siteweb.vercel.app/
 - **Kebab La Fontaine** : https://vitrine-siteweb.vercel.app/kebab-la-fontaine
 - **ONŌ Club** : https://vitrine-siteweb.vercel.app/ono-club
-- **Brocante LAURENCE** : https://vitrine-siteweb.vercel.app/brocante-laurence
 - **Coca-Cola** : https://vitrine-siteweb.vercel.app/coca-cola
 - **Coca-Cola Pulse** : https://vitrine-siteweb.vercel.app/coca-cola-pulse
 - **Coca-Cola Pop** : https://vitrine-siteweb.vercel.app/coca-cola-pop
